@@ -23,6 +23,8 @@ The Vite dev server runs on **http://localhost:5173** (`strictPort: true`) for l
 ## Folder Map
 
 - `index.html` — HTML entry page loading `/src/main.tsx`
+- `vercel.json` — Vercel Vite framework, build command (`npm run build`), and `dist` output directory config
+- `.gitignore` — Excludes dependencies, build output, test artifacts, local backups, and environment files
 - `src/main.tsx` — Mounts React `<App />` and imports `papermorphism.css`
 - `src/App.tsx` — Top-level state for audit events, filters, timezone, pagination, and modals
 - `src/styles/papermorphism.css` — Warm cream & forest-green SaaS theme, responsive filter grid, audit table, and centered modal styles

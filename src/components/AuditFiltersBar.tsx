@@ -55,7 +55,7 @@ export const AuditFiltersBar: React.FC<AuditFiltersBarProps> = ({
               id="filter-keyword"
               type="text"
               className="input-control"
-              placeholder="Search event ID, user, record, or summary..."
+              placeholder="Search ID, user, record, or summary..."
               value={criteria.keyword ?? ''}
               onChange={(e) =>
                 onChange({ ...criteria, keyword: e.target.value })

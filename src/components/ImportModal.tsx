@@ -362,8 +362,7 @@ export const ImportModal: React.FC<ImportModalProps> = ({
 
         {fileError && (
           <div
-            className="alert-banner alert-error"
-            style={{ marginTop: '10px' }}
+            className="alert-banner alert-error mt-sm"
             data-testid="import-file-error"
           >
             {fileError}
@@ -371,9 +370,7 @@ export const ImportModal: React.FC<ImportModalProps> = ({
         )}
 
         <div className="sample-buttons-row">
-          <span className="text-muted-sm" style={{ alignSelf: 'center' }}>
-            Samples:
-          </span>
+          <span className="text-muted-sm">Samples:</span>
           {SAMPLE_BUTTONS.map((btn) => (
             <button
               key={btn.testId}
@@ -388,7 +385,7 @@ export const ImportModal: React.FC<ImportModalProps> = ({
         </div>
 
         <div className="import-format-bar">
-          <div className="row-gap-sm" style={{ gap: '14px' }}>
+          <div className="row-gap-sm gap-md">
             <label className="checkbox-item">
               <input
                 type="radio"
@@ -411,7 +408,7 @@ export const ImportModal: React.FC<ImportModalProps> = ({
         </div>
 
         <textarea
-          className="textarea-control mono"
+          className="textarea-control mono template-textarea"
           rows={5}
           value={templateText}
           onChange={(e) => {
@@ -422,10 +419,9 @@ export const ImportModal: React.FC<ImportModalProps> = ({
           }}
           placeholder="Paste CSV or JSON template content here, or drop a file above..."
           aria-label="Template content"
-          style={{ fontSize: '11.5px' }}
         />
 
-        <div className="row-end" style={{ marginTop: '10px' }}>
+        <div className="row-end mt-sm">
           <button
             type="button"
             className="btn btn-primary"
@@ -451,7 +447,7 @@ export const ImportModal: React.FC<ImportModalProps> = ({
               data-testid="template-level-errors"
             >
               <strong>Template rejected:</strong>
-              <ul style={{ margin: '6px 0 0 18px', padding: 0 }}>
+              <ul className="error-list">
                 {preview.templateErrors.map((err, i) => (
                   <li key={i}>{err}</li>
                 ))}
@@ -573,7 +569,7 @@ export const ImportModal: React.FC<ImportModalProps> = ({
       {importResult && (
         <div className="modal-section" data-testid="import-result-panel">
           <div className="row-between">
-            <span className="modal-section-title" style={{ marginBottom: 0 }}>
+            <span className="modal-section-title mb-0">
               3. Import result &amp; activity log
             </span>
             <button
@@ -588,19 +584,18 @@ export const ImportModal: React.FC<ImportModalProps> = ({
 
           {importResult.diagnosticMessage && (
             <div
-              className="alert-banner alert-error"
-              style={{ marginTop: '10px' }}
+              className="alert-banner alert-error mt-sm"
               data-testid="apply-failure-diagnostic"
             >
               <strong>Apply halted:</strong> {importResult.diagnosticMessage}
-              <div className="text-muted-sm" style={{ marginTop: '4px' }}>
+              <div className="text-muted-sm mt-xs">
                 Preview details remain intact above; no partial writes were
                 committed.
               </div>
             </div>
           )}
 
-          <div className="summary-pills" style={{ marginTop: '10px' }}>
+          <div className="summary-pills mt-sm">
             <span
               className={`badge ${
                 importResult.status === 'failed'

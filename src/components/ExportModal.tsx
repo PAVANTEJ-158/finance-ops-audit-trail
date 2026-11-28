@@ -107,7 +107,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
     >
       <div className="modal-section">
         <div className="row-between">
-          <span className="modal-section-title" style={{ marginBottom: 0 }}>
+          <span className="modal-section-title mb-0">
             1. Choose fields ({selectedFields.length}/
             {ALLOWED_EXPORT_FIELDS.length})
           </span>
@@ -185,8 +185,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
           </label>
         </div>
         <p
-          className="text-muted-sm"
-          style={{ marginTop: '10px', marginBottom: 0 }}
+          className="text-muted-sm mt-sm mb-0"
           data-testid="export-row-count"
         >
           Filtered records to export: {filteredEvents.length}
