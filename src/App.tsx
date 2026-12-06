@@ -1,189 +1,596 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { AuditFiltersBar } from './components/AuditFiltersBar.tsx';
-import { AuditTrailTable } from './components/AuditTrailTable.tsx';
-import { ExportModal } from './components/ExportModal.tsx';
-import { ImportModal } from './components/ImportModal.tsx';
-import type { AuditEvent, AuditFilterCriteria } from './domain/contracts.ts';
+import { useEffect, useMemo, useState, type MouseEvent } from 'react';
 import {
-  normalizeSourceRecords,
-  reformatEventsForTimezone,
-} from './domain/normalizer.ts';
-import { OutcomeLogger } from './domain/outcomeLogger.ts';
+  ActivityFeed,
+  AppSidebar,
+  BulkActionBar,
+  EditorialHeader,
+  FilterBar,
+  LoadingSkeleton,
+  OverviewSummary,
+  RowContextMenu,
+  SessionToast,
+  UsersActivityView,
+} from './components';
 import {
-  buildAuditIndex,
-  getFacetOptions,
-  queryAuditEvents,
-} from './domain/queryViewModel.ts';
-import { FixtureAuditSourceAdapter } from './domain/sourceAdapter.ts';
+  DATASET_PERIOD,
+  DEFAULT_FILTERS,
+  applyImportSummary,
+  buildDailyActivitySeries,
+  filterEvents,
+  getDynamicDateLabel,
+  getSelectedEvents,
+  getUniqueUsers,
+  groupEventsByDate,
+  hasActiveFilters,
+  loadAuditDataset,
+  loadStarredIds,
+  pruneSelectedIds,
+  removeEventsByIds,
+  restoreRemovedEvents,
+  saveStarredIds,
+  sortEventsNewestFirst,
+  toggleSelectAllVisible,
+  toggleSelectedId,
+  toggleStarredId,
+} from './logic';
+import { ExportCenterModal, ImportCenterModal, RemoveSelectedModal } from './modals';
+import type {
+  AuditDataset,
+  AuditEvent,
+  ExportScope,
+  FilterState,
+  ImportSummary,
+  SidebarSection,
+  WorkspaceView,
+} from './types';
 
-const PAGE_SIZE = 50;
+interface ContextMenuState {
+  eventId: string;
+  x: number;
+  y: number;
+}
 
-const EMPTY_FILTERS: AuditFilterCriteria = {
-  entityType: 'ALL',
-  actor: 'ALL',
-  action: 'ALL',
-  dateFrom: '',
-  dateTo: '',
-  keyword: '',
-};
+interface SessionNoticeState {
+  message: string;
+  canUndo: boolean;
+}
 
-const auditSource = new FixtureAuditSourceAdapter({ recordCount: 1000 });
-const activityLog = new OutcomeLogger();
+export function App() {
+  const [dataset, setDataset] = useState<AuditDataset | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
-export const App: React.FC = () => {
-  const [events, setEvents] = useState<AuditEvent[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [displayTimezone, setDisplayTimezone] = useState<string>('UTC');
-  const [criteria, setCriteria] = useState<AuditFilterCriteria>(EMPTY_FILTERS);
-  const [page, setPage] = useState<number>(1);
-  const [exportOpen, setExportOpen] = useState<boolean>(false);
-  const [importOpen, setImportOpen] = useState<boolean>(false);
+  const [sidebarPinned, setSidebarPinned] = useState(true);
+  const [sidebarHovered, setSidebarHovered] = useState(false);
+  const [sidebarFocusWithin, setSidebarFocusWithin] = useState(false);
+  const sidebarExpanded = sidebarPinned || sidebarHovered || sidebarFocusWithin;
 
-  async function loadAuditData() {
-    setLoading(true);
-    setLoadError(null);
-    try {
-      const rawRecords = await auditSource.fetchAuditRecords();
-      const { events: normalized, diagnostics } = normalizeSourceRecords(
-        rawRecords,
-        displayTimezone
-      );
-      setEvents(normalized);
-      activityLog.record('INFO', 'SOURCE', 'Loaded synthetic audit fixture', {
-        adapter: auditSource.adapterName,
-        loadedCount: normalized.length,
-        diagnosticCount: diagnostics.length,
-      });
-    } catch (err) {
-      const msg =
-        err instanceof Error ? err.message : 'Failed to load audit records.';
-      setLoadError(msg);
-      activityLog.record('ERROR', 'SOURCE', 'Failed to load audit source');
-    } finally {
-      setLoading(false);
-    }
-  }
+  const [activeView, setActiveView] = useState<WorkspaceView>('overview');
+  const [importModalOpen, setImportModalOpen] = useState(false);
+  const [exportModalOpen, setExportModalOpen] = useState(false);
+  const [exportScope, setExportScope] = useState<ExportScope>('filtered');
+  const [removeModalOpen, setRemoveModalOpen] = useState(false);
+
+  const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
+  const [filtersPanelOpen, setFiltersPanelOpen] = useState(false);
+  const [selectionMode, setSelectionMode] = useState(false);
+  const [starredIds, setStarredIds] = useState<Set<string>>(() => loadStarredIds());
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
+  const [contextMenu, setContextMenu] = useState<ContextMenuState | null>(null);
+  const [lastRemoval, setLastRemoval] = useState<AuditEvent[] | null>(null);
+  const [sessionNotice, setSessionNotice] = useState<SessionNoticeState | null>(null);
 
   useEffect(() => {
-    void loadAuditData();
-    // Initial load only; timezone switching reformats existing events in memory
+    let active = true;
+
+    loadAuditDataset()
+      .then((loaded) => {
+        if (active) {
+          setDataset(loaded);
+          setError(null);
+        }
+      })
+      .catch((err: unknown) => {
+        if (active) {
+          const message =
+            err instanceof Error ? err.message : 'Unable to load audit dataset.';
+          setError(message);
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const handleTimezoneChange = (nextTz: string) => {
-    setDisplayTimezone(nextTz);
-    setEvents((prev) => reformatEventsForTimezone(prev, nextTz));
-  };
+  useEffect(() => {
+    saveStarredIds(starredIds);
+  }, [starredIds]);
 
-  const handleCriteriaChange = (next: AuditFilterCriteria) => {
-    setCriteria(next);
-    setPage(1);
-  };
+  useEffect(() => {
+    if (!selectionMode || importModalOpen || exportModalOpen || removeModalOpen || contextMenu) {
+      return;
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectionMode(false);
+        setSelectedIds(new Set());
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectionMode, importModalOpen, exportModalOpen, removeModalOpen, contextMenu]);
 
-  const handleResetFilters = () => {
-    setCriteria(EMPTY_FILTERS);
-    setPage(1);
-  };
+  const activeSection: SidebarSection = importModalOpen
+    ? 'import'
+    : exportModalOpen
+      ? 'export'
+      : activeView;
 
-  const auditIndex = useMemo(() => buildAuditIndex(events), [events]);
-  const facetOptions = useMemo(() => getFacetOptions(auditIndex), [auditIndex]);
-  const filteredEvents = useMemo(
-    () => queryAuditEvents(auditIndex, criteria),
-    [auditIndex, criteria]
+  const existingIds = useMemo(
+    () => new Set(dataset ? dataset.events.map((event) => event.id) : []),
+    [dataset],
   );
 
-  const handleEventsImported = (newEvents: AuditEvent[]) => {
-    setEvents((prev) => {
-      const seen = new Set(prev.map((ev) => ev.eventId));
-      const unique = newEvents.filter((ev) => !seen.has(ev.eventId));
-      if (unique.length === 0) return prev;
-      const reformatted = reformatEventsForTimezone(unique, displayTimezone);
-      return [...reformatted, ...prev];
+  const activeStarredCount = useMemo(() => {
+    if (!dataset) {
+      return 0;
+    }
+    let count = 0;
+    for (const event of dataset.events) {
+      if (starredIds.has(event.id)) {
+        count++;
+      }
+    }
+    return count;
+  }, [dataset, starredIds]);
+
+  const users = useMemo(
+    () => (dataset ? getUniqueUsers(dataset.events) : []),
+    [dataset],
+  );
+
+  const dayCount = useMemo(() => {
+    if (!dataset) {
+      return 0;
+    }
+    return buildDailyActivitySeries(dataset.events, dataset.events, new Date()).length;
+  }, [dataset]);
+
+  const todayCount = useMemo(() => {
+    if (!dataset) {
+      return 0;
+    }
+    const now = new Date();
+    return dataset.events.filter(
+      (event) => getDynamicDateLabel(event.timestamp, now) === 'Today',
+    ).length;
+  }, [dataset]);
+
+  const filteredEvents = useMemo(() => {
+    if (!dataset) {
+      return [];
+    }
+    return filterEvents(dataset.events, filters, starredIds);
+  }, [dataset, filters, starredIds]);
+
+  const starredViewFilters = useMemo<FilterState>(
+    () => ({ ...filters, starredOnly: true }),
+    [filters],
+  );
+
+  const starredViewEvents = useMemo(() => {
+    if (!dataset) {
+      return [];
+    }
+    return filterEvents(dataset.events, starredViewFilters, starredIds);
+  }, [dataset, starredViewFilters, starredIds]);
+
+  const activeFeedEvents =
+    activeView === 'starred' ? starredViewEvents : filteredEvents;
+
+  const sortedExportEvents = useMemo(
+    () => sortEventsNewestFirst(activeFeedEvents),
+    [activeFeedEvents],
+  );
+
+  const selectedEvents = useMemo(() => {
+    if (!dataset) {
+      return [];
+    }
+    return getSelectedEvents(dataset.events, selectedIds);
+  }, [dataset, selectedIds]);
+
+  const visibleSelectedCount = useMemo(() => {
+    let count = 0;
+    for (const event of activeFeedEvents) {
+      if (selectedIds.has(event.id)) {
+        count++;
+      }
+    }
+    return count;
+  }, [activeFeedEvents, selectedIds]);
+
+  const allVisibleSelected =
+    activeFeedEvents.length > 0 && visibleSelectedCount === activeFeedEvents.length;
+  const someVisibleSelected =
+    visibleSelectedCount > 0 && visibleSelectedCount < activeFeedEvents.length;
+
+  const dateGroups = useMemo(
+    () => groupEventsByDate(activeFeedEvents, new Date()),
+    [activeFeedEvents],
+  );
+
+  const handleUpdateFilters = (patch: Partial<FilterState>) => {
+    setFilters((prev) => ({ ...prev, ...patch }));
+  };
+
+  const handleClearFilters = () => {
+    setFilters(DEFAULT_FILTERS);
+  };
+
+  const closeAllModals = () => {
+    setImportModalOpen(false);
+    setExportModalOpen(false);
+    setRemoveModalOpen(false);
+  };
+
+  const handleNavigateView = (view: WorkspaceView) => {
+    closeAllModals();
+    setContextMenu(null);
+    setActiveView(view);
+  };
+
+  const handleFilterAuditTrail = (patch: Partial<FilterState>) => {
+    setFilters((prev) => ({ ...prev, ...patch }));
+    closeAllModals();
+    setActiveView('audit-trail');
+  };
+
+  const handleToggleStar = (eventId: string) => {
+    setStarredIds((prev) => toggleStarredId(prev, eventId));
+  };
+
+  const handleToggleSelect = (eventId: string) => {
+    setSelectedIds((prev) => toggleSelectedId(prev, eventId));
+  };
+
+  const handleEnterSelectionMode = () => {
+    setSelectionMode(true);
+  };
+
+  const handleExitSelectionMode = () => {
+    setSelectionMode(false);
+    setSelectedIds(new Set());
+  };
+
+  const handleLongPressSelect = (eventId: string) => {
+    setSelectionMode(true);
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      next.add(eventId);
+      return next;
     });
   };
 
+  const handleContextToggleSelect = (eventId: string) => {
+    setSelectionMode(true);
+    setSelectedIds((prev) => toggleSelectedId(prev, eventId));
+  };
+
+  const handleToggleSelectAllVisible = () => {
+    setSelectedIds((prev) => toggleSelectAllVisible(prev, activeFeedEvents));
+  };
+
+  const handleToggleSelectGroup = (groupEvents: readonly AuditEvent[]) => {
+    setSelectedIds((prev) => toggleSelectAllVisible(prev, groupEvents));
+  };
+
+  const handleClearSelection = () => {
+    setSelectedIds(new Set());
+  };
+
+  const handleToggleExpand = (eventId: string) => {
+    setExpandedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(eventId)) {
+        next.delete(eventId);
+      } else {
+        next.add(eventId);
+      }
+      return next;
+    });
+  };
+
+  const handleOpenContextMenu = (
+    e: MouseEvent<HTMLElement>,
+    eventId: string,
+  ) => {
+    e.preventDefault();
+    setContextMenu({ eventId, x: e.clientX, y: e.clientY });
+  };
+
+  const handleApplyImport = (previewSummary: ImportSummary): ImportSummary => {
+    if (!dataset) {
+      return previewSummary;
+    }
+    const { nextEvents, appliedSummary } = applyImportSummary(
+      dataset.events,
+      previewSummary,
+    );
+    if (appliedSummary.imported > 0) {
+      setDataset({
+        ...dataset,
+        totalEvents: nextEvents.length,
+        events: nextEvents,
+      });
+    }
+    return appliedSummary;
+  };
+
+  const handleConfirmRemoveSelected = () => {
+    if (!dataset || selectedIds.size === 0) {
+      setRemoveModalOpen(false);
+      return;
+    }
+    const { nextEvents, removedEvents } = removeEventsByIds(
+      dataset.events,
+      selectedIds,
+    );
+    if (removedEvents.length === 0) {
+      setRemoveModalOpen(false);
+      return;
+    }
+
+    const validNextIds = new Set(nextEvents.map((event) => event.id));
+    setDataset({
+      ...dataset,
+      totalEvents: nextEvents.length,
+      events: nextEvents,
+    });
+    setSelectedIds(new Set());
+    setSelectionMode(false);
+    setExpandedIds((prev) => pruneSelectedIds(prev, validNextIds));
+    setLastRemoval(removedEvents);
+    setRemoveModalOpen(false);
+    setSessionNotice({
+      message: `Removed ${removedEvents.length} ${
+        removedEvents.length === 1 ? 'record' : 'records'
+      } from the local working session.`,
+      canUndo: true,
+    });
+  };
+
+  const handleUndoRemoval = () => {
+    if (!dataset || !lastRemoval || lastRemoval.length === 0) {
+      return;
+    }
+    const restoredEvents = restoreRemovedEvents(dataset.events, lastRemoval);
+    setDataset({
+      ...dataset,
+      totalEvents: restoredEvents.length,
+      events: restoredEvents,
+    });
+    const restoredCount = lastRemoval.length;
+    setLastRemoval(null);
+    setSessionNotice({
+      message: `Restored ${restoredCount} ${
+        restoredCount === 1 ? 'record' : 'records'
+      } to the working session.`,
+      canUndo: false,
+    });
+  };
+
+  const handleToggleSidebarPin = () => {
+    setSidebarPinned((prev) => !prev);
+    setSidebarHovered(false);
+    setSidebarFocusWithin(false);
+  };
+
+  const modalExportEvents =
+    exportScope === 'selected' ? selectedEvents : sortedExportEvents;
+
+  const isStarredScopedView = activeView === 'starred';
+  const showBulkBar =
+    (activeView === 'audit-trail' || activeView === 'starred') &&
+    (selectionMode || selectedEvents.length > 0);
+
   return (
-    <div className="app-shell">
-      <header className="app-header">
-        <h1 className="app-title">Audit Trail</h1>
-
-        <div className="header-actions">
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={() => setImportOpen(true)}
-            disabled={loading || !!loadError}
-            data-testid="open-import-btn"
-          >
-            Import
-          </button>
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => setExportOpen(true)}
-            disabled={loading || !!loadError}
-            data-testid="open-export-btn"
-          >
-            Export ({filteredEvents.length})
-          </button>
-        </div>
-      </header>
-
-      <AuditFiltersBar
-        criteria={criteria}
-        onChange={handleCriteriaChange}
-        onReset={handleResetFilters}
-        entityTypes={facetOptions.entityTypes}
-        actors={facetOptions.actors}
-        actions={facetOptions.actions}
-        displayTimezone={displayTimezone}
-        onTimezoneChange={handleTimezoneChange}
+    <div className={`app-shell${sidebarPinned ? ' sidebar-pinned' : ' sidebar-unpinned'}`}>
+      <AppSidebar
+        activeSection={activeSection}
+        pinned={sidebarPinned}
+        expanded={sidebarExpanded}
+        totalCount={dataset?.events.length ?? 0}
+        exportCount={activeFeedEvents.length}
+        starredCount={activeStarredCount}
+        userCount={users.length}
+        dayCount={dayCount}
+        onSelectView={handleNavigateView}
+        onOpenImportCenter={() => {
+          closeAllModals();
+          setImportModalOpen(true);
+        }}
+        onOpenExportCenter={() => {
+          closeAllModals();
+          setExportScope('filtered');
+          setExportModalOpen(true);
+        }}
+        onHoverChange={setSidebarHovered}
+        onFocusWithinChange={setSidebarFocusWithin}
+        onTogglePin={handleToggleSidebarPin}
       />
 
-      <div className="status-strip" data-testid="ledger-status-strip">
-        <span>
-          Showing{' '}
-          <strong className="mono" data-testid="matching-count">
-            {filteredEvents.length}
-          </strong>{' '}
-          of <span className="mono">{auditIndex.events.length}</span> records
-        </span>
-        <span className="mono">TZ: {displayTimezone}</span>
+      <div className="workspace-column">
+        <EditorialHeader
+          activeView={activeView}
+          totalCount={dataset?.events.length ?? 0}
+          filteredCount={filteredEvents.length}
+          starredCount={activeStarredCount}
+          userCount={users.length}
+          selectedCount={selectedEvents.length}
+          periodLabel={DATASET_PERIOD.label}
+          hasFilters={hasActiveFilters(filters)}
+          onOpenAuditTrail={() => handleNavigateView('audit-trail')}
+        />
+
+        <main className="main-container">
+          {loading && <LoadingSkeleton />}
+
+          {!loading && error && (
+            <div className="status-banner error" role="alert">
+              Error loading dataset: {error}
+            </div>
+          )}
+
+          {!loading && !error && dataset && (
+            <div className="workspace-stack">
+              {sessionNotice && (
+                <SessionToast
+                  message={sessionNotice.message}
+                  canUndo={sessionNotice.canUndo}
+                  onUndo={handleUndoRemoval}
+                  onDismiss={() => setSessionNotice(null)}
+                />
+              )}
+
+              {activeView === 'overview' && (
+                <OverviewSummary
+                  dataset={dataset}
+                  filteredEvents={filteredEvents}
+                  todayCount={todayCount}
+                  starredCount={activeStarredCount}
+                  filters={filters}
+                  onUpdateFilters={handleUpdateFilters}
+                  onClearFilters={handleClearFilters}
+                  onOpenAuditTrail={() => handleNavigateView('audit-trail')}
+                  onFilterAuditTrail={handleFilterAuditTrail}
+                  onOpenUsers={() => handleNavigateView('users')}
+                />
+              )}
+
+              {(activeView === 'audit-trail' || activeView === 'starred') && (
+                <>
+                  <FilterBar
+                    filters={filters}
+                    filtersOpen={filtersPanelOpen}
+                    users={users}
+                    totalCount={
+                      isStarredScopedView
+                        ? activeStarredCount
+                        : dataset.events.length
+                    }
+                    filteredCount={activeFeedEvents.length}
+                    selectionMode={selectionMode}
+                    hideStarredToggle={isStarredScopedView}
+                    onToggleFiltersOpen={() =>
+                      setFiltersPanelOpen((prev) => !prev)
+                    }
+                    onEnterSelectionMode={handleEnterSelectionMode}
+                    onExitSelectionMode={handleExitSelectionMode}
+                    onUpdateFilters={handleUpdateFilters}
+                    onClearFilters={handleClearFilters}
+                  />
+
+                  {showBulkBar && (
+                    <BulkActionBar
+                      selectedCount={selectedEvents.length}
+                      visibleSelectedCount={visibleSelectedCount}
+                      filteredCount={activeFeedEvents.length}
+                      allVisibleSelected={allVisibleSelected}
+                      someVisibleSelected={someVisibleSelected}
+                      onToggleSelectAllVisible={handleToggleSelectAllVisible}
+                      onExportSelected={() => {
+                        closeAllModals();
+                        setExportScope('selected');
+                        setExportModalOpen(true);
+                      }}
+                      onRemoveSelected={() => {
+                        closeAllModals();
+                        setRemoveModalOpen(true);
+                      }}
+                      onClearSelection={handleClearSelection}
+                      onExitSelection={handleExitSelectionMode}
+                    />
+                  )}
+
+                  <ActivityFeed
+                    groups={dateGroups}
+                    selectionMode={selectionMode}
+                    selectedIds={selectedIds}
+                    starredIds={starredIds}
+                    expandedIds={expandedIds}
+                    hasFilters={hasActiveFilters(filters)}
+                    emptyMode={isStarredScopedView ? 'starred' : 'default'}
+                    onToggleSelect={handleToggleSelect}
+                    onToggleSelectGroup={handleToggleSelectGroup}
+                    onLongPressSelect={handleLongPressSelect}
+                    onToggleStar={handleToggleStar}
+                    onToggleExpand={handleToggleExpand}
+                    onClearFilters={handleClearFilters}
+                    onOpenAuditTrail={() => handleNavigateView('audit-trail')}
+                    onOpenContextMenu={handleOpenContextMenu}
+                  />
+                </>
+              )}
+
+              {activeView === 'users' && (
+                <UsersActivityView
+                  events={dataset.events}
+                  activeUserFilter={filters.user}
+                  onFilterUserInAuditTrail={(userName) =>
+                    handleFilterAuditTrail({ user: userName })
+                  }
+                  onOpenAuditTrail={() => handleNavigateView('audit-trail')}
+                />
+              )}
+            </div>
+          )}
+        </main>
       </div>
 
-      <AuditTrailTable
-        events={filteredEvents}
-        loading={loading}
-        error={loadError}
-        page={page}
-        pageSize={PAGE_SIZE}
-        onPageChange={setPage}
-        onRetry={() => void loadAuditData()}
+      {contextMenu && (
+        <RowContextMenu
+          eventId={contextMenu.eventId}
+          x={contextMenu.x}
+          y={contextMenu.y}
+          isSelected={selectedIds.has(contextMenu.eventId)}
+          isStarred={starredIds.has(contextMenu.eventId)}
+          isExpanded={expandedIds.has(contextMenu.eventId)}
+          onToggleSelect={handleContextToggleSelect}
+          onToggleStar={handleToggleStar}
+          onToggleExpand={handleToggleExpand}
+          onClose={() => setContextMenu(null)}
+        />
+      )}
+
+      <ImportCenterModal
+        isOpen={importModalOpen}
+        existingIds={existingIds}
+        onClose={() => setImportModalOpen(false)}
+        onApplyImport={handleApplyImport}
       />
 
-      <footer className="app-footer">
-        Client-side prototype using synthetic audit records and simulated import
-        operations.
-      </footer>
-
-      <ExportModal
-        isOpen={exportOpen}
-        onClose={() => setExportOpen(false)}
-        filteredEvents={filteredEvents}
-        logger={activityLog}
+      <ExportCenterModal
+        isOpen={exportModalOpen}
+        events={modalExportEvents}
+        totalCount={dataset?.events.length ?? 0}
+        scope={exportScope}
+        onClose={() => setExportModalOpen(false)}
       />
 
-      <ImportModal
-        isOpen={importOpen}
-        onClose={() => setImportOpen(false)}
-        existingEventIds={auditIndex.eventIdSet}
-        displayTimezone={displayTimezone}
-        adapter={auditSource}
-        logger={activityLog}
-        onEventsImported={handleEventsImported}
+      <RemoveSelectedModal
+        isOpen={removeModalOpen}
+        selectedEvents={selectedEvents}
+        onClose={() => setRemoveModalOpen(false)}
+        onConfirmRemove={handleConfirmRemoveSelected}
       />
     </div>
   );
-};
-
-export default App;
+}

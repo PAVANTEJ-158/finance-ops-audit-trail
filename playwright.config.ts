@@ -1,22 +1,22 @@
 import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
-  testDir: './tests/e2e',
+  testDir: './tests',
+  testMatch: /.*\.spec\.ts/,
   fullyParallel: false,
+  workers: 1,
   retries: 0,
+  reporter: 'list',
   use: {
-    baseURL: 'http://localhost:5173',
+    baseURL: 'http://127.0.0.1:4173',
+    channel: 'chrome',
     headless: true,
     acceptDownloads: true,
   },
   webServer: {
-    command:
-      (globalThis as { process?: { platform?: string } }).process?.platform ===
-      'win32'
-        ? 'npm.cmd run dev'
-        : 'npm run dev',
-    url: 'http://localhost:5173',
+    command: 'npm.cmd run dev -- --host 127.0.0.1 --port 4173 --strictPort',
+    url: 'http://127.0.0.1:4173',
     reuseExistingServer: true,
-    timeout: 30000,
+    timeout: 60000,
   },
 });

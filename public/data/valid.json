@@ -1,0 +1,116 @@
+[
+  {
+    "id": "IMP-JSON-0001",
+    "timestamp": "2026-12-05T08:40:00Z",
+    "user": "User C",
+    "action": "Created",
+    "recordType": "Invoice",
+    "recordId": "262",
+    "summary": "Status: Draft",
+    "changes": [
+      {
+        "field": "Status",
+        "before": null,
+        "after": "Draft"
+      }
+    ],
+    "source": "synthetic",
+    "department": "Financial Control",
+    "notes": "JSON import sample"
+  },
+  {
+    "id": "IMP-JSON-0002",
+    "timestamp": "2026-12-05T13:05:00+05:30",
+    "user": "User B",
+    "action": "Approved",
+    "recordType": "Payment",
+    "recordId": "263",
+    "summary": "Status: Queued -> Approved",
+    "changes": [
+      {
+        "field": "Status",
+        "before": "Queued",
+        "after": "Approved"
+      }
+    ],
+    "source": "synthetic",
+    "department": "Treasury",
+    "notes": "JSON import sample"
+  },
+  {
+    "id": "IMP-JSON-0003",
+    "timestamp": "2026-12-06T09:50:00-05:00",
+    "user": "User D",
+    "action": "Updated",
+    "record_type": "Purchase Order",
+    "record_id": "264",
+    "summary": "Cost Center: Ops -> Cloud",
+    "changes": [
+      {
+        "field": "Cost Center",
+        "before": "Ops",
+        "after": "Cloud"
+      }
+    ],
+    "source": "synthetic",
+    "department": "Procurement",
+    "notes": "JSON import sample (snake_case)"
+  },
+  {
+    "id": "IMP-JSON-0004",
+    "timestamp": "2026-12-06T15:10:00+01:00",
+    "user": "User A",
+    "action": "Rejected",
+    "recordType": "Expense",
+    "recordId": "265",
+    "summary": "Receipt: Pending -> Needs Info",
+    "changes": [
+      {
+        "field": "Receipt",
+        "before": "Pending",
+        "after": "Needs Info"
+      }
+    ],
+    "source": "synthetic",
+    "department": "Accounts Payable",
+    "notes": "JSON import sample"
+  },
+  {
+    "id": "IMP-JSON-0005",
+    "timestamp": "2026-12-07T10:25:00+08:00",
+    "user": "User C",
+    "action": "Updated",
+    "record_type": "Vendor",
+    "record_id": "266",
+    "summary": "Tax Form: Pending -> Verified",
+    "changes": [
+      {
+        "field": "Tax Form",
+        "before": "Pending",
+        "after": "Verified"
+      }
+    ],
+    "source": "synthetic",
+    "department": "Financial Control",
+    "notes": "JSON import sample (snake_case)"
+  },
+  {
+    "id": "IMP-JSON-0006",
+    "timestamp": "2026-12-07T14:00:00Z",
+    "user": "User B",
+    "action": "Updated",
+    "recordType": "Transaction",
+    "recordId": "267",
+    "summary": "Period: 2026-11 -> 2026-12",
+    "changes": [
+      {
+        "field": "Period",
+        "before": "2026-11",
+        "after": "2026-12"
+      }
+    ],
+    "source": "synthetic",
+    "department": "Treasury",
+    "notes": "JSON import sample"
+  }
+]

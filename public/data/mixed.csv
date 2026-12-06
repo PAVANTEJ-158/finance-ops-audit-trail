@@ -1,0 +1,11 @@
+id,timestamp,user,action,recordType,recordId,summary,changedField,beforeValue,afterValue,department,notes
+IMP-CSV-1001,2026-12-05T09:45:00Z,User A,Approved,Invoice,256,"Status: Pending -> Approved, Net 30",Status,Pending,Approved,Accounts Payable,Valid row with comma in summary
+IMP-CSV-1002,2026-12-05T11:20:00+05:30,User B,Updated,Transaction,257,Match: Unmatched -> Verified,Match,Unmatched,Verified,Treasury,Valid row
+IMP-CSV-1001,2026-12-05T09:45:00Z,User A,Approved,Invoice,256,Status: Pending -> Approved,Status,Pending,Approved,Accounts Payable,Duplicate ID within CSV file
+EVT-2026-0001,2026-12-02T10:00:00Z,User A,Updated,Invoice,0,Terms: Net 15 -> Net 30,Terms,Net 15,Net 30,Accounts Payable,Existing event ID conflict
+EVT-2026-0010,2026-12-03T12:00:00Z,User C,Approved,Payment,9,Status: Queued -> Approved,Status,Queued,Approved,Financial Control,Existing event ID conflict
+IMP-CSV-1004,2026-12-06T10:00:00Z,,Created,Expense,,Status: Submitted,Status,,Submitted,Accounts Payable,Invalid row: missing user and recordId
+IMP-CSV-1005,2026-13-45 bad-date,User C,Updated,Account,259,Status: Active -> Restricted,Status,Active,Restricted,Financial Control,Invalid row: bad timestamp
+IMP-CSV-1006,2026-12-06T14:00:00Z,User D,Archived,Vendor,260,Status: Active -> Inactive,Status,Active,Inactive,Procurement,Invalid row: unsupported action
+IMP-CSV-1007,2026-12-07T09:30:00+00:00,User B,Created,Cryptocurrency,261,Status: Draft,Status,,Draft,Treasury,Invalid row: unsupported recordType
+IMP-CSV-1003,2026-12-07T12:15:00-04:00,User D,Created,Vendor,258,Status: Onboarding,Status,,Onboarding,Procurement,Valid row

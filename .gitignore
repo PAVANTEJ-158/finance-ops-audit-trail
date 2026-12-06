@@ -1,27 +1,9 @@
-# Dependencies
 node_modules/
-
-# Build output
 dist/
-
-# Test artifacts
+.vite/
+coverage/
 test-results/
 playwright-report/
-blob-report/
-playwright/.cache/
-
-# Environment & secrets
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-
-# Vercel local state
-.vercel
-
-# Local backups & OS/editor artifacts
-_backups/
 *.log
-.DS_Store
-Thumbs.db
+.vercel/
+.env*

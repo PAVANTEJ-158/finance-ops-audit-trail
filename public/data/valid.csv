@@ -1,0 +1,7 @@
+id,timestamp,user,action,recordType,recordId,summary,changedField,beforeValue,afterValue,department,notes
+IMP-CSV-0001,2026-12-05T09:15:00+05:30,User A,Created,Invoice,250,Status: Draft,Status,,Draft,Accounts Payable,CSV import sample
+IMP-CSV-0002,2026-12-05T10:30:00Z,User B,Approved,Payment,251,Status: Pending -> Approved,Status,Pending,Approved,Treasury,CSV import sample
+IMP-CSV-0003,2026-12-06T11:45:00-05:00,User C,Updated,Expense,252,Cost Center: Ops -> Engineering,Cost Center,Ops,Engineering,Financial Control,CSV import sample
+IMP-CSV-0004,2026-12-06T14:20:00+08:00,User D,Updated,Purchase Order,253,Delivery: Dec 12 -> Dec 19,Delivery,Dec 12,Dec 19,Procurement,CSV import sample
+IMP-CSV-0005,2026-12-07T08:50:00+01:00,User A,Rejected,Vendor,254,Status: Pending -> On Hold,Status,Pending,On Hold,Accounts Payable,CSV import sample
+IMP-CSV-0006,2026-12-07T13:10:00Z,User C,Deleted,Account,255,Status: Inactive -> Archived,Status,Inactive,Archived,Financial Control,CSV import sample

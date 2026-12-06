@@ -1,0 +1,5629 @@
+{
+  "datasetName": "FinOps Audit Trail Dataset",
+  "synthetic": true,
+  "periodStart": "2026-12-01",
+  "periodEnd": "2026-12-07",
+  "totalEvents": 250,
+  "events": [
+    {
+      "id": "EVT-2026-0001",
+      "timestamp": "2026-12-01T10:07:59+00:00",
+      "user": "Maya Patel",
+      "action": "Updated",
+      "recordType": "Invoice",
+      "recordId": "0",
+      "summary": "Terms: Net 15 -> Net 30",
+      "changes": [
+        {
+          "field": "Terms",
+          "before": "Net 15",
+          "after": "Net 30"
+        },
+        {
+          "field": "Cost Center",
+          "before": "Facilities",
+          "after": "Legal"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0002",
+      "timestamp": "2026-12-02T08:02:34+00:00",
+      "user": "Clara Lindholm",
+      "action": "Approved",
+      "recordType": "Expense",
+      "recordId": "1",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Cost Center",
+          "before": "Ops",
+          "after": "Engineering"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0003",
+      "timestamp": "2026-12-03T20:06:42+08:00",
+      "user": "Clara Lindholm",
+      "action": "Rejected",
+      "recordType": "Expense",
+      "recordId": "2",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0004",
+      "timestamp": "2026-12-04T14:23:31Z",
+      "user": "Clara Lindholm",
+      "action": "Deleted",
+      "recordType": "Transaction",
+      "recordId": "3",
+      "summary": "Match: Unmatched -> Archived",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Unmatched",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0005",
+      "timestamp": "2026-12-05T16:47:19+08:00",
+      "user": "Hannah Gallagher",
+      "action": "Deleted",
+      "recordType": "Transaction",
+      "recordId": "4",
+      "summary": "Match: Unmatched -> Archived",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Unmatched",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0006",
+      "timestamp": "2026-12-06T16:01:47+05:30",
+      "user": "Kenji Sato",
+      "action": "Created",
+      "recordType": "Purchase Order",
+      "recordId": "5",
+      "summary": "Status: Draft",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Draft"
+        },
+        {
+          "field": "Cost Center",
+          "before": null,
+          "after": "Ops"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0007",
+      "timestamp": "2026-12-07T12:29:13+00:00",
+      "user": "Maya Patel",
+      "action": "Updated",
+      "recordType": "Invoice",
+      "recordId": "6",
+      "summary": "Due Date: Jan 10 -> Dec 15",
+      "changes": [
+        {
+          "field": "Due Date",
+          "before": "Jan 10",
+          "after": "Dec 15"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0008",
+      "timestamp": "2026-12-01T12:08:16+01:00",
+      "user": "Kenji Sato",
+      "action": "Rejected",
+      "recordType": "Payment",
+      "recordId": "7",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0009",
+      "timestamp": "2026-12-02T13:50:10+01:00",
+      "user": "Clara Lindholm",
+      "action": "Deleted",
+      "recordType": "Payment",
+      "recordId": "8",
+      "summary": "Status: Queued -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Queued",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0010",
+      "timestamp": "2026-12-03T17:31:47+08:00",
+      "user": "Hannah Gallagher",
+      "action": "Deleted",
+      "recordType": "Expense",
+      "recordId": "9",
+      "summary": "Status: Submitted -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Submitted",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0011",
+      "timestamp": "2026-12-04T17:25:35+05:30",
+      "user": "Maya Patel",
+      "action": "Updated",
+      "recordType": "Transaction",
+      "recordId": "10",
+      "summary": "Batch: Batch 48 -> Batch 49",
+      "changes": [
+        {
+          "field": "Batch",
+          "before": "Batch 48",
+          "after": "Batch 49"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0012",
+      "timestamp": "2026-12-05T13:04:08+00:00",
+      "user": "Kenji Sato",
+      "action": "Approved",
+      "recordType": "Vendor",
+      "recordId": "11",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Terms",
+          "before": "Net 15",
+          "after": "Net 30"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0013",
+      "timestamp": "2026-12-06T09:37:29-05:00",
+      "user": "Maya Patel",
+      "action": "Rejected",
+      "recordType": "Vendor",
+      "recordId": "12",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0014",
+      "timestamp": "2026-12-07T09:56:52-04:00",
+      "user": "Daniel Brooks",
+      "action": "Rejected",
+      "recordType": "Invoice",
+      "recordId": "13",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0015",
+      "timestamp": "2026-12-01T09:35:55-04:00",
+      "user": "Daniel Brooks",
+      "action": "Deleted",
+      "recordType": "Payment",
+      "recordId": "14",
+      "summary": "Status: Queued -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Queued",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0016",
+      "timestamp": "2026-12-02T18:35:55+08:00",
+      "user": "Maya Patel",
+      "action": "Updated",
+      "recordType": "Expense",
+      "recordId": "15",
+      "summary": "Receipt: Pending -> Verified",
+      "changes": [
+        {
+          "field": "Receipt",
+          "before": "Pending",
+          "after": "Verified"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0017",
+      "timestamp": "2026-12-03T08:20:40+00:00",
+      "user": "Clara Lindholm",
+      "action": "Updated",
+      "recordType": "Account",
+      "recordId": "16",
+      "summary": "Owner: Dual Sign-Off -> Controller",
+      "changes": [
+        {
+          "field": "Owner",
+          "before": "Dual Sign-Off",
+          "after": "Controller"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0018",
+      "timestamp": "2026-12-04T21:56:52+08:00",
+      "user": "Amara Okafor",
+      "action": "Rejected",
+      "recordType": "Transaction",
+      "recordId": "17",
+      "summary": "Match: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0019",
+      "timestamp": "2026-12-05T15:30:00+05:30",
+      "user": "Lucas Ferreira",
+      "action": "Rejected",
+      "recordType": "Transaction",
+      "recordId": "18",
+      "summary": "Match: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0020",
+      "timestamp": "2026-12-06T18:13:41+08:00",
+      "user": "Clara Lindholm",
+      "action": "Created",
+      "recordType": "Purchase Order",
+      "recordId": "19",
+      "summary": "Status: Draft",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Draft"
+        },
+        {
+          "field": "Approval",
+          "before": null,
+          "after": "Director"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0021",
+      "timestamp": "2026-12-07T13:02:34+00:00",
+      "user": "Clara Lindholm",
+      "action": "Created",
+      "recordType": "Purchase Order",
+      "recordId": "20",
+      "summary": "Status: Draft",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Draft"
+        },
+        {
+          "field": "Approval",
+          "before": null,
+          "after": "Director"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0022",
+      "timestamp": "2026-12-01T10:30:30Z",
+      "user": "Daniel Brooks",
+      "action": "Updated",
+      "recordType": "Invoice",
+      "recordId": "21",
+      "summary": "Due Date: Dec 30 -> Jan 10",
+      "changes": [
+        {
+          "field": "Due Date",
+          "before": "Dec 30",
+          "after": "Jan 10"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0023",
+      "timestamp": "2026-12-02T10:15:15Z",
+      "user": "Clara Lindholm",
+      "action": "Rejected",
+      "recordType": "Payment",
+      "recordId": "22",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0024",
+      "timestamp": "2026-12-03T04:29:13-05:00",
+      "user": "Maya Patel",
+      "action": "Rejected",
+      "recordType": "Expense",
+      "recordId": "23",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0025",
+      "timestamp": "2026-12-04T08:37:29-05:00",
+      "user": "Hannah Gallagher",
+      "action": "Deleted",
+      "recordType": "Transaction",
+      "recordId": "24",
+      "summary": "Match: Unmatched -> Archived",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Unmatched",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0026",
+      "timestamp": "2026-12-05T11:21:57Z",
+      "user": "Maya Patel",
+      "action": "Updated",
+      "recordType": "Vendor",
+      "recordId": "25",
+      "summary": "Risk: Standard -> Elevated",
+      "changes": [
+        {
+          "field": "Risk",
+          "before": "Standard",
+          "after": "Elevated"
+        },
+        {
+          "field": "Risk",
+          "before": "Standard",
+          "after": "Elevated"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0027",
+      "timestamp": "2026-12-06T07:07:59-05:00",
+      "user": "Maya Patel",
+      "action": "Approved",
+      "recordType": "Vendor",
+      "recordId": "26",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Tax Form",
+          "before": "Pending",
+          "after": "Verified"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0028",
+      "timestamp": "2026-12-07T10:35:55Z",
+      "user": "Clara Lindholm",
+      "action": "Rejected",
+      "recordType": "Purchase Order",
+      "recordId": "27",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0029",
+      "timestamp": "2026-12-01T13:49:53+00:00",
+      "user": "Clara Lindholm",
+      "action": "Rejected",
+      "recordType": "Invoice",
+      "recordId": "28",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0030",
+      "timestamp": "2026-12-02T18:08:16+08:00",
+      "user": "Maya Patel",
+      "action": "Deleted",
+      "recordType": "Payment",
+      "recordId": "29",
+      "summary": "Status: Queued -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Queued",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0031",
+      "timestamp": "2026-12-03T08:47:19Z",
+      "user": "Clara Lindholm",
+      "action": "Updated",
+      "recordType": "Account",
+      "recordId": "30",
+      "summary": "Group: Operating -> Clearing",
+      "changes": [
+        {
+          "field": "Group",
+          "before": "Operating",
+          "after": "Clearing"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0032",
+      "timestamp": "2026-12-04T08:16:32-04:00",
+      "user": "Daniel Brooks",
+      "action": "Updated",
+      "recordType": "Transaction",
+      "recordId": "31",
+      "summary": "Period: 2027-01 -> 2026-11",
+      "changes": [
+        {
+          "field": "Period",
+          "before": "2027-01",
+          "after": "2026-11"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0033",
+      "timestamp": "2026-12-05T14:36:12Z",
+      "user": "Kenji Sato",
+      "action": "Approved",
+      "recordType": "Vendor",
+      "recordId": "32",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Risk",
+          "before": "Standard",
+          "after": "Elevated"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0034",
+      "timestamp": "2026-12-06T07:50:10-04:00",
+      "user": "Maya Patel",
+      "action": "Deleted",
+      "recordType": "Purchase Order",
+      "recordId": "33",
+      "summary": "Status: Draft -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Draft",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0035",
+      "timestamp": "2026-12-07T14:49:53Z",
+      "user": "Maya Patel",
+      "action": "Deleted",
+      "recordType": "Invoice",
+      "recordId": "34",
+      "summary": "Status: Draft -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Draft",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0036",
+      "timestamp": "2026-12-01T05:05:25-04:00",
+      "user": "Kenji Sato",
+      "action": "Created",
+      "recordType": "Invoice",
+      "recordId": "35",
+      "summary": "Status: Draft",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Draft"
+        },
+        {
+          "field": "Cost Center",
+          "before": null,
+          "after": "Ops"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0037",
+      "timestamp": "2026-12-02T04:01:17-04:00",
+      "user": "Kenji Sato",
+      "action": "Updated",
+      "recordType": "Payment",
+      "recordId": "36",
+      "summary": "Approval: Dual Sign-Off -> Tier 1",
+      "changes": [
+        {
+          "field": "Approval",
+          "before": "Dual Sign-Off",
+          "after": "Tier 1"
+        },
+        {
+          "field": "Match",
+          "before": "Unmatched",
+          "after": "Matched"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0038",
+      "timestamp": "2026-12-03T12:44:28+00:00",
+      "user": "Amara Okafor",
+      "action": "Approved",
+      "recordType": "Expense",
+      "recordId": "37",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Receipt",
+          "before": "Pending",
+          "after": "Verified"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0039",
+      "timestamp": "2026-12-04T14:37:59+05:30",
+      "user": "Maya Patel",
+      "action": "Rejected",
+      "recordType": "Transaction",
+      "recordId": "38",
+      "summary": "Match: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0040",
+      "timestamp": "2026-12-05T09:57:09+00:00",
+      "user": "Nadia Novak",
+      "action": "Deleted",
+      "recordType": "Vendor",
+      "recordId": "39",
+      "summary": "Status: Onboarding -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Onboarding",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0041",
+      "timestamp": "2026-12-06T14:15:15+00:00",
+      "user": "Kenji Sato",
+      "action": "Updated",
+      "recordType": "Vendor",
+      "recordId": "40",
+      "summary": "Risk: Elevated -> Reviewed",
+      "changes": [
+        {
+          "field": "Risk",
+          "before": "Elevated",
+          "after": "Reviewed"
+        },
+        {
+          "field": "Risk",
+          "before": "Standard",
+          "after": "Elevated"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0042",
+      "timestamp": "2026-12-07T08:44:28-05:00",
+      "user": "Kenji Sato",
+      "action": "Approved",
+      "recordType": "Purchase Order",
+      "recordId": "41",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Delivery",
+          "before": "Dec 12",
+          "after": "Dec 19"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0043",
+      "timestamp": "2026-12-01T17:14:58+08:00",
+      "user": "Kenji Sato",
+      "action": "Rejected",
+      "recordType": "Invoice",
+      "recordId": "42",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0044",
+      "timestamp": "2026-12-02T07:11:07-05:00",
+      "user": "Hannah Gallagher",
+      "action": "Deleted",
+      "recordType": "Payment",
+      "recordId": "43",
+      "summary": "Status: Queued -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Queued",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0045",
+      "timestamp": "2026-12-03T13:27:39Z",
+      "user": "Kenji Sato",
+      "action": "Deleted",
+      "recordType": "Account",
+      "recordId": "44",
+      "summary": "Status: Active -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Active",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0046",
+      "timestamp": "2026-12-04T07:08:16-05:00",
+      "user": "Amara Okafor",
+      "action": "Updated",
+      "recordType": "Account",
+      "recordId": "45",
+      "summary": "Owner: Treasury -> Dual Sign-Off",
+      "changes": [
+        {
+          "field": "Owner",
+          "before": "Treasury",
+          "after": "Dual Sign-Off"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0047",
+      "timestamp": "2026-12-05T08:16:32+00:00",
+      "user": "Lucas Ferreira",
+      "action": "Updated",
+      "recordType": "Vendor",
+      "recordId": "46",
+      "summary": "Risk: Reviewed -> Standard",
+      "changes": [
+        {
+          "field": "Risk",
+          "before": "Reviewed",
+          "after": "Standard"
+        },
+        {
+          "field": "Risk",
+          "before": "Reviewed",
+          "after": "Standard"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0048",
+      "timestamp": "2026-12-06T13:25:05+00:00",
+      "user": "Hannah Gallagher",
+      "action": "Rejected",
+      "recordType": "Purchase Order",
+      "recordId": "47",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0049",
+      "timestamp": "2026-12-07T08:47:19-04:00",
+      "user": "Clara Lindholm",
+      "action": "Rejected",
+      "recordType": "Purchase Order",
+      "recordId": "48",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0050",
+      "timestamp": "2026-12-01T14:06:42+00:00",
+      "user": "Maya Patel",
+      "action": "Deleted",
+      "recordType": "Payment",
+      "recordId": "49",
+      "summary": "Status: Queued -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Queued",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0051",
+      "timestamp": "2026-12-02T12:15:15Z",
+      "user": "Hannah Gallagher",
+      "action": "Created",
+      "recordType": "Payment",
+      "recordId": "50",
+      "summary": "Status: Queued",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Queued"
+        },
+        {
+          "field": "Match",
+          "before": null,
+          "after": "Unmatched"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0052",
+      "timestamp": "2026-12-03T08:44:28-04:00",
+      "user": "Maya Patel",
+      "action": "Updated",
+      "recordType": "Expense",
+      "recordId": "51",
+      "summary": "Cost Center: Engineering -> Marketing",
+      "changes": [
+        {
+          "field": "Cost Center",
+          "before": "Engineering",
+          "after": "Marketing"
+        },
+        {
+          "field": "Cost Center",
+          "before": "Ops",
+          "after": "Engineering"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0053",
+      "timestamp": "2026-12-04T13:47:19Z",
+      "user": "Kenji Sato",
+      "action": "Approved",
+      "recordType": "Account",
+      "recordId": "52",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Owner",
+          "before": "Controller",
+          "after": "Treasury"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0054",
+      "timestamp": "2026-12-05T12:04:08+00:00",
+      "user": "Clara Lindholm",
+      "action": "Rejected",
+      "recordType": "Transaction",
+      "recordId": "53",
+      "summary": "Match: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0055",
+      "timestamp": "2026-12-06T09:20:40Z",
+      "user": "Maya Patel",
+      "action": "Deleted",
+      "recordType": "Vendor",
+      "recordId": "54",
+      "summary": "Status: Onboarding -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Onboarding",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0056",
+      "timestamp": "2026-12-07T03:15:15-05:00",
+      "user": "Maya Patel",
+      "action": "Created",
+      "recordType": "Invoice",
+      "recordId": "55",
+      "summary": "Status: Draft",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Draft"
+        },
+        {
+          "field": "Terms",
+          "before": null,
+          "after": "Net 30"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0057",
+      "timestamp": "2026-12-01T14:22:44+05:30",
+      "user": "Lucas Ferreira",
+      "action": "Approved",
+      "recordType": "Payment",
+      "recordId": "56",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Approval",
+          "before": "Tier 1",
+          "after": "Tier 2"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0058",
+      "timestamp": "2026-12-02T12:21:57+00:00",
+      "user": "Amara Okafor",
+      "action": "Approved",
+      "recordType": "Payment",
+      "recordId": "57",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Match",
+          "before": "Unmatched",
+          "after": "Matched"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0059",
+      "timestamp": "2026-12-03T16:59:43+08:00",
+      "user": "Hannah Gallagher",
+      "action": "Rejected",
+      "recordType": "Expense",
+      "recordId": "58",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0060",
+      "timestamp": "2026-12-04T12:16:32+00:00",
+      "user": "Maya Patel",
+      "action": "Created",
+      "recordType": "Account",
+      "recordId": "59",
+      "summary": "Status: Active",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Active"
+        },
+        {
+          "field": "Owner",
+          "before": null,
+          "after": "Controller"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0061",
+      "timestamp": "2026-12-05T10:21:57+00:00",
+      "user": "Hannah Gallagher",
+      "action": "Created",
+      "recordType": "Vendor",
+      "recordId": "60",
+      "summary": "Status: Onboarding",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Onboarding"
+        },
+        {
+          "field": "Tax Form",
+          "before": null,
+          "after": "Pending"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0062",
+      "timestamp": "2026-12-06T08:14:58-04:00",
+      "user": "Maya Patel",
+      "action": "Updated",
+      "recordType": "Vendor",
+      "recordId": "61",
+      "summary": "Risk: Standard -> Elevated",
+      "changes": [
+        {
+          "field": "Risk",
+          "before": "Standard",
+          "after": "Elevated"
+        },
+        {
+          "field": "Risk",
+          "before": "Reviewed",
+          "after": "Standard"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0063",
+      "timestamp": "2026-12-07T15:28:56+00:00",
+      "user": "Daniel Brooks",
+      "action": "Approved",
+      "recordType": "Purchase Order",
+      "recordId": "62",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Delivery",
+          "before": "Dec 12",
+          "after": "Dec 19"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0064",
+      "timestamp": "2026-12-01T14:37:29+00:00",
+      "user": "Tariq Al-Mansoor",
+      "action": "Deleted",
+      "recordType": "Payment",
+      "recordId": "63",
+      "summary": "Status: Queued -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Queued",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0065",
+      "timestamp": "2026-12-02T18:13:11+05:30",
+      "user": "Maya Patel",
+      "action": "Deleted",
+      "recordType": "Expense",
+      "recordId": "64",
+      "summary": "Status: Submitted -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Submitted",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0066",
+      "timestamp": "2026-12-03T06:39:03-04:00",
+      "user": "Clara Lindholm",
+      "action": "Updated",
+      "recordType": "Account",
+      "recordId": "65",
+      "summary": "Group: Reserve -> Operating",
+      "changes": [
+        {
+          "field": "Group",
+          "before": "Reserve",
+          "after": "Operating"
+        },
+        {
+          "field": "Group",
+          "before": "Clearing",
+          "after": "Reserve"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0067",
+      "timestamp": "2026-12-04T17:04:38+05:30",
+      "user": "Tariq Al-Mansoor",
+      "action": "Approved",
+      "recordType": "Account",
+      "recordId": "66",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Group",
+          "before": "Operating",
+          "after": "Clearing"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0068",
+      "timestamp": "2026-12-05T08:45:45-05:00",
+      "user": "Daniel Brooks",
+      "action": "Approved",
+      "recordType": "Transaction",
+      "recordId": "67",
+      "summary": "Match: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Note",
+          "before": "Clear",
+          "after": "Timing Gap"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0069",
+      "timestamp": "2026-12-06T06:08:16-05:00",
+      "user": "Amara Okafor",
+      "action": "Deleted",
+      "recordType": "Vendor",
+      "recordId": "68",
+      "summary": "Status: Onboarding -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Onboarding",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0070",
+      "timestamp": "2026-12-07T13:54:18+01:00",
+      "user": "Maya Patel",
+      "action": "Created",
+      "recordType": "Purchase Order",
+      "recordId": "69",
+      "summary": "Status: Draft",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Draft"
+        },
+        {
+          "field": "Cost Center",
+          "before": null,
+          "after": "Cloud"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0071",
+      "timestamp": "2026-12-01T09:58:26-05:00",
+      "user": "Lucas Ferreira",
+      "action": "Created",
+      "recordType": "Invoice",
+      "recordId": "70",
+      "summary": "Status: Draft",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Draft"
+        },
+        {
+          "field": "Terms",
+          "before": null,
+          "after": "Net 45"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0072",
+      "timestamp": "2026-12-02T14:37:59+05:30",
+      "user": "Hannah Gallagher",
+      "action": "Updated",
+      "recordType": "Payment",
+      "recordId": "71",
+      "summary": "Rail: ACH Batch -> SEPA",
+      "changes": [
+        {
+          "field": "Rail",
+          "before": "ACH Batch",
+          "after": "SEPA"
+        },
+        {
+          "field": "Match",
+          "before": "Verified",
+          "after": "Unmatched"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0073",
+      "timestamp": "2026-12-03T08:56:52Z",
+      "user": "Maya Patel",
+      "action": "Approved",
+      "recordType": "Account",
+      "recordId": "72",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Owner",
+          "before": "Controller",
+          "after": "Treasury"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0074",
+      "timestamp": "2026-12-04T13:31:47+01:00",
+      "user": "Kenji Sato",
+      "action": "Deleted",
+      "recordType": "Transaction",
+      "recordId": "73",
+      "summary": "Match: Unmatched -> Archived",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Unmatched",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0075",
+      "timestamp": "2026-12-05T07:49:53-04:00",
+      "user": "Kenji Sato",
+      "action": "Deleted",
+      "recordType": "Vendor",
+      "recordId": "74",
+      "summary": "Status: Onboarding -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Onboarding",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0076",
+      "timestamp": "2026-12-06T10:34:38Z",
+      "user": "Kenji Sato",
+      "action": "Updated",
+      "recordType": "Vendor",
+      "recordId": "75",
+      "summary": "Terms: Net 45 -> Net 15",
+      "changes": [
+        {
+          "field": "Terms",
+          "before": "Net 45",
+          "after": "Net 15"
+        },
+        {
+          "field": "Risk",
+          "before": "Elevated",
+          "after": "Reviewed"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0077",
+      "timestamp": "2026-12-07T19:32:34+05:30",
+      "user": "Maya Patel",
+      "action": "Approved",
+      "recordType": "Invoice",
+      "recordId": "76",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Cost Center",
+          "before": "Ops",
+          "after": "Cloud"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0078",
+      "timestamp": "2026-12-01T08:32:04-05:00",
+      "user": "Daniel Brooks",
+      "action": "Approved",
+      "recordType": "Payment",
+      "recordId": "77",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Rail",
+          "before": "ACH Batch",
+          "after": "SEPA"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0079",
+      "timestamp": "2026-12-02T17:59:43+08:00",
+      "user": "Amara Okafor",
+      "action": "Rejected",
+      "recordType": "Expense",
+      "recordId": "78",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0080",
+      "timestamp": "2026-12-03T09:29:13+01:00",
+      "user": "Amara Okafor",
+      "action": "Deleted",
+      "recordType": "Expense",
+      "recordId": "79",
+      "summary": "Status: Submitted -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Submitted",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0081",
+      "timestamp": "2026-12-04T07:51:27-05:00",
+      "user": "Kenji Sato",
+      "action": "Created",
+      "recordType": "Account",
+      "recordId": "80",
+      "summary": "Status: Active",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Active"
+        },
+        {
+          "field": "Reconcile",
+          "before": null,
+          "after": "In Progress"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0082",
+      "timestamp": "2026-12-05T10:18:06+01:00",
+      "user": "Maya Patel",
+      "action": "Updated",
+      "recordType": "Vendor",
+      "recordId": "81",
+      "summary": "Tax Form: Pending -> Verified",
+      "changes": [
+        {
+          "field": "Tax Form",
+          "before": "Pending",
+          "after": "Verified"
+        },
+        {
+          "field": "Risk",
+          "before": "Elevated",
+          "after": "Reviewed"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0083",
+      "timestamp": "2026-12-06T11:41:37Z",
+      "user": "Lucas Ferreira",
+      "action": "Approved",
+      "recordType": "Purchase Order",
+      "recordId": "82",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Approval",
+          "before": "Lead",
+          "after": "Manager"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0084",
+      "timestamp": "2026-12-07T15:26:52+05:30",
+      "user": "Maya Patel",
+      "action": "Deleted",
+      "recordType": "Invoice",
+      "recordId": "83",
+      "summary": "Status: Draft -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Draft",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0085",
+      "timestamp": "2026-12-01T11:52:44+01:00",
+      "user": "Daniel Brooks",
+      "action": "Created",
+      "recordType": "Payment",
+      "recordId": "84",
+      "summary": "Status: Queued",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Queued"
+        },
+        {
+          "field": "Match",
+          "before": null,
+          "after": "Matched"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0086",
+      "timestamp": "2026-12-02T10:07:59-04:00",
+      "user": "Kenji Sato",
+      "action": "Updated",
+      "recordType": "Expense",
+      "recordId": "85",
+      "summary": "Category: Supplies -> Training",
+      "changes": [
+        {
+          "field": "Category",
+          "before": "Supplies",
+          "after": "Training"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0087",
+      "timestamp": "2026-12-03T11:08:16-04:00",
+      "user": "Tariq Al-Mansoor",
+      "action": "Updated",
+      "recordType": "Account",
+      "recordId": "86",
+      "summary": "Reconcile: In Progress -> Closed",
+      "changes": [
+        {
+          "field": "Reconcile",
+          "before": "In Progress",
+          "after": "Closed"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0088",
+      "timestamp": "2026-12-04T11:31:47Z",
+      "user": "Maya Patel",
+      "action": "Approved",
+      "recordType": "Transaction",
+      "recordId": "87",
+      "summary": "Match: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Period",
+          "before": "2026-11",
+          "after": "2026-12"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0089",
+      "timestamp": "2026-12-05T10:09:33Z",
+      "user": "Clara Lindholm",
+      "action": "Rejected",
+      "recordType": "Vendor",
+      "recordId": "88",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0090",
+      "timestamp": "2026-12-06T11:58:26Z",
+      "user": "Kenji Sato",
+      "action": "Deleted",
+      "recordType": "Purchase Order",
+      "recordId": "89",
+      "summary": "Status: Draft -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Draft",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0091",
+      "timestamp": "2026-12-07T11:29:13+00:00",
+      "user": "Kenji Sato",
+      "action": "Created",
+      "recordType": "Purchase Order",
+      "recordId": "90",
+      "summary": "Status: Draft",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Draft"
+        },
+        {
+          "field": "Delivery",
+          "before": null,
+          "after": "Dec 28"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0092",
+      "timestamp": "2026-12-01T13:32:04Z",
+      "user": "Tariq Al-Mansoor",
+      "action": "Updated",
+      "recordType": "Payment",
+      "recordId": "91",
+      "summary": "Match: Unmatched -> Matched",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Unmatched",
+          "after": "Matched"
+        },
+        {
+          "field": "Match",
+          "before": "Matched",
+          "after": "Verified"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0093",
+      "timestamp": "2026-12-02T16:51:57+05:30",
+      "user": "Maya Patel",
+      "action": "Approved",
+      "recordType": "Expense",
+      "recordId": "92",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Cost Center",
+          "before": "Ops",
+          "after": "Engineering"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0094",
+      "timestamp": "2026-12-03T10:54:18-04:00",
+      "user": "Nadia Novak",
+      "action": "Rejected",
+      "recordType": "Expense",
+      "recordId": "93",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0095",
+      "timestamp": "2026-12-04T13:38:46+01:00",
+      "user": "Tariq Al-Mansoor",
+      "action": "Deleted",
+      "recordType": "Transaction",
+      "recordId": "94",
+      "summary": "Match: Unmatched -> Archived",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Unmatched",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0096",
+      "timestamp": "2026-12-05T09:23:31+01:00",
+      "user": "Maya Patel",
+      "action": "Created",
+      "recordType": "Vendor",
+      "recordId": "95",
+      "summary": "Status: Onboarding",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Onboarding"
+        },
+        {
+          "field": "Terms",
+          "before": null,
+          "after": "Net 30"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0097",
+      "timestamp": "2026-12-06T14:26:22+00:00",
+      "user": "Hannah Gallagher",
+      "action": "Approved",
+      "recordType": "Vendor",
+      "recordId": "96",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Risk",
+          "before": "Standard",
+          "after": "Elevated"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0098",
+      "timestamp": "2026-12-07T06:15:15-05:00",
+      "user": "Clara Lindholm",
+      "action": "Approved",
+      "recordType": "Purchase Order",
+      "recordId": "97",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Delivery",
+          "before": "Dec 12",
+          "after": "Dec 19"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0099",
+      "timestamp": "2026-12-01T15:27:39+01:00",
+      "user": "Daniel Brooks",
+      "action": "Rejected",
+      "recordType": "Payment",
+      "recordId": "98",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0100",
+      "timestamp": "2026-12-02T16:52:44+08:00",
+      "user": "Amara Okafor",
+      "action": "Created",
+      "recordType": "Payment",
+      "recordId": "99",
+      "summary": "Status: Queued",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Queued"
+        },
+        {
+          "field": "Rail",
+          "before": null,
+          "after": "Wire"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0101",
+      "timestamp": "2026-12-03T04:57:09-05:00",
+      "user": "Maya Patel",
+      "action": "Updated",
+      "recordType": "Expense",
+      "recordId": "100",
+      "summary": "Cost Center: Engineering -> Marketing",
+      "changes": [
+        {
+          "field": "Cost Center",
+          "before": "Engineering",
+          "after": "Marketing"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0102",
+      "timestamp": "2026-12-04T08:35:55-04:00",
+      "user": "Amara Okafor",
+      "action": "Updated",
+      "recordType": "Transaction",
+      "recordId": "101",
+      "summary": "Batch: Batch 49 -> Batch 50",
+      "changes": [
+        {
+          "field": "Batch",
+          "before": "Batch 49",
+          "after": "Batch 50"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0103",
+      "timestamp": "2026-12-05T08:17:49+00:00",
+      "user": "Maya Patel",
+      "action": "Rejected",
+      "recordType": "Transaction",
+      "recordId": "102",
+      "summary": "Match: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0104",
+      "timestamp": "2026-12-06T19:13:11+05:30",
+      "user": "Hannah Gallagher",
+      "action": "Rejected",
+      "recordType": "Purchase Order",
+      "recordId": "103",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0105",
+      "timestamp": "2026-12-07T06:35:55-04:00",
+      "user": "Tariq Al-Mansoor",
+      "action": "Created",
+      "recordType": "Purchase Order",
+      "recordId": "104",
+      "summary": "Status: Draft",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Draft"
+        },
+        {
+          "field": "Approval",
+          "before": null,
+          "after": "Director"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0106",
+      "timestamp": "2026-12-01T07:32:04-04:00",
+      "user": "Maya Patel",
+      "action": "Created",
+      "recordType": "Invoice",
+      "recordId": "105",
+      "summary": "Status: Draft",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Draft"
+        },
+        {
+          "field": "Due Date",
+          "before": null,
+          "after": "Dec 15"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0107",
+      "timestamp": "2026-12-02T05:54:18-04:00",
+      "user": "Hannah Gallagher",
+      "action": "Approved",
+      "recordType": "Payment",
+      "recordId": "106",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Approval",
+          "before": "Tier 1",
+          "after": "Tier 2"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0108",
+      "timestamp": "2026-12-03T09:07:59-04:00",
+      "user": "Clara Lindholm",
+      "action": "Rejected",
+      "recordType": "Account",
+      "recordId": "107",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0109",
+      "timestamp": "2026-12-04T09:30:30+01:00",
+      "user": "Nadia Novak",
+      "action": "Deleted",
+      "recordType": "Account",
+      "recordId": "108",
+      "summary": "Status: Active -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Active",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0110",
+      "timestamp": "2026-12-05T13:34:38+00:00",
+      "user": "Lucas Ferreira",
+      "action": "Created",
+      "recordType": "Vendor",
+      "recordId": "109",
+      "summary": "Status: Onboarding",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Onboarding"
+        },
+        {
+          "field": "Tax Form",
+          "before": null,
+          "after": "Renewal Due"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0111",
+      "timestamp": "2026-12-06T22:44:28+08:00",
+      "user": "Maya Patel",
+      "action": "Created",
+      "recordType": "Purchase Order",
+      "recordId": "110",
+      "summary": "Status: Draft",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Draft"
+        },
+        {
+          "field": "Cost Center",
+          "before": null,
+          "after": "Cloud"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0112",
+      "timestamp": "2026-12-07T14:47:19Z",
+      "user": "Clara Lindholm",
+      "action": "Approved",
+      "recordType": "Invoice",
+      "recordId": "111",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Due Date",
+          "before": "Dec 15",
+          "after": "Dec 22"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0113",
+      "timestamp": "2026-12-01T15:40:20+01:00",
+      "user": "Amara Okafor",
+      "action": "Rejected",
+      "recordType": "Payment",
+      "recordId": "112",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0114",
+      "timestamp": "2026-12-02T19:08:16+08:00",
+      "user": "Lucas Ferreira",
+      "action": "Rejected",
+      "recordType": "Payment",
+      "recordId": "113",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0115",
+      "timestamp": "2026-12-03T19:49:53+08:00",
+      "user": "Nadia Novak",
+      "action": "Created",
+      "recordType": "Expense",
+      "recordId": "114",
+      "summary": "Status: Submitted",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Submitted"
+        },
+        {
+          "field": "Category",
+          "before": null,
+          "after": "Supplies"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0116",
+      "timestamp": "2026-12-04T20:11:07+08:00",
+      "user": "Clara Lindholm",
+      "action": "Created",
+      "recordType": "Account",
+      "recordId": "115",
+      "summary": "Status: Active",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Active"
+        },
+        {
+          "field": "Owner",
+          "before": null,
+          "after": "Controller"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0117",
+      "timestamp": "2026-12-05T22:18:06+08:00",
+      "user": "Amara Okafor",
+      "action": "Approved",
+      "recordType": "Transaction",
+      "recordId": "116",
+      "summary": "Match: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Note",
+          "before": "Clear",
+          "after": "Timing Gap"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0118",
+      "timestamp": "2026-12-06T08:26:22Z",
+      "user": "Hannah Gallagher",
+      "action": "Approved",
+      "recordType": "Purchase Order",
+      "recordId": "117",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Delivery",
+          "before": "Dec 12",
+          "after": "Dec 19"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0119",
+      "timestamp": "2026-12-07T14:50:10+00:00",
+      "user": "Maya Patel",
+      "action": "Deleted",
+      "recordType": "Invoice",
+      "recordId": "118",
+      "summary": "Status: Draft -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Draft",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0120",
+      "timestamp": "2026-12-01T16:21:57+08:00",
+      "user": "Kenji Sato",
+      "action": "Deleted",
+      "recordType": "Payment",
+      "recordId": "119",
+      "summary": "Status: Queued -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Queued",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0121",
+      "timestamp": "2026-12-02T13:42:24+05:30",
+      "user": "Kenji Sato",
+      "action": "Created",
+      "recordType": "Payment",
+      "recordId": "120",
+      "summary": "Status: Queued",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Queued"
+        },
+        {
+          "field": "Approval",
+          "before": null,
+          "after": "Dual Sign-Off"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0122",
+      "timestamp": "2026-12-03T12:42:54+01:00",
+      "user": "Clara Lindholm",
+      "action": "Approved",
+      "recordType": "Expense",
+      "recordId": "121",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Category",
+          "before": "Travel",
+          "after": "Software"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0123",
+      "timestamp": "2026-12-04T15:14:58+00:00",
+      "user": "Tariq Al-Mansoor",
+      "action": "Rejected",
+      "recordType": "Transaction",
+      "recordId": "122",
+      "summary": "Match: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0124",
+      "timestamp": "2026-12-05T06:49:53-05:00",
+      "user": "Daniel Brooks",
+      "action": "Rejected",
+      "recordType": "Transaction",
+      "recordId": "123",
+      "summary": "Match: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0125",
+      "timestamp": "2026-12-06T15:22:14+01:00",
+      "user": "Hannah Gallagher",
+      "action": "Deleted",
+      "recordType": "Vendor",
+      "recordId": "124",
+      "summary": "Status: Onboarding -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Onboarding",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0126",
+      "timestamp": "2026-12-07T10:27:39Z",
+      "user": "Lucas Ferreira",
+      "action": "Updated",
+      "recordType": "Purchase Order",
+      "recordId": "125",
+      "summary": "Cost Center: Cloud -> Facilities",
+      "changes": [
+        {
+          "field": "Cost Center",
+          "before": "Cloud",
+          "after": "Facilities"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0127",
+      "timestamp": "2026-12-01T17:17:49+08:00",
+      "user": "Daniel Brooks",
+      "action": "Updated",
+      "recordType": "Invoice",
+      "recordId": "126",
+      "summary": "Cost Center: Ops -> Cloud",
+      "changes": [
+        {
+          "field": "Cost Center",
+          "before": "Ops",
+          "after": "Cloud"
+        },
+        {
+          "field": "Cost Center",
+          "before": "Legal",
+          "after": "Ops"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0128",
+      "timestamp": "2026-12-02T17:25:05+08:00",
+      "user": "Daniel Brooks",
+      "action": "Rejected",
+      "recordType": "Payment",
+      "recordId": "127",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0129",
+      "timestamp": "2026-12-03T10:26:22+01:00",
+      "user": "Hannah Gallagher",
+      "action": "Deleted",
+      "recordType": "Account",
+      "recordId": "128",
+      "summary": "Status: Active -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Active",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0130",
+      "timestamp": "2026-12-04T16:17:49+01:00",
+      "user": "Daniel Brooks",
+      "action": "Deleted",
+      "recordType": "Account",
+      "recordId": "129",
+      "summary": "Status: Active -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Active",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0131",
+      "timestamp": "2026-12-05T21:53:01+08:00",
+      "user": "Amara Okafor",
+      "action": "Created",
+      "recordType": "Vendor",
+      "recordId": "130",
+      "summary": "Status: Onboarding",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Onboarding"
+        },
+        {
+          "field": "Risk",
+          "before": null,
+          "after": "Elevated"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0132",
+      "timestamp": "2026-12-06T04:02:34-04:00",
+      "user": "Clara Lindholm",
+      "action": "Approved",
+      "recordType": "Vendor",
+      "recordId": "131",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Terms",
+          "before": "Net 15",
+          "after": "Net 30"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0133",
+      "timestamp": "2026-12-07T09:58:26+01:00",
+      "user": "Clara Lindholm",
+      "action": "Rejected",
+      "recordType": "Purchase Order",
+      "recordId": "132",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0134",
+      "timestamp": "2026-12-01T20:45:15+05:30",
+      "user": "Maya Patel",
+      "action": "Rejected",
+      "recordType": "Invoice",
+      "recordId": "133",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0135",
+      "timestamp": "2026-12-02T06:52:44-05:00",
+      "user": "Hannah Gallagher",
+      "action": "Created",
+      "recordType": "Payment",
+      "recordId": "134",
+      "summary": "Status: Queued",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Queued"
+        },
+        {
+          "field": "Match",
+          "before": null,
+          "after": "Unmatched"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0136",
+      "timestamp": "2026-12-03T22:46:02+08:00",
+      "user": "Daniel Brooks",
+      "action": "Updated",
+      "recordType": "Account",
+      "recordId": "135",
+      "summary": "Reconcile: In Progress -> Closed",
+      "changes": [
+        {
+          "field": "Reconcile",
+          "before": "In Progress",
+          "after": "Closed"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0137",
+      "timestamp": "2026-12-04T20:04:38+05:30",
+      "user": "Maya Patel",
+      "action": "Approved",
+      "recordType": "Account",
+      "recordId": "136",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Reconcile",
+          "before": "Open",
+          "after": "In Progress"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0138",
+      "timestamp": "2026-12-05T17:28:56+08:00",
+      "user": "Lucas Ferreira",
+      "action": "Rejected",
+      "recordType": "Vendor",
+      "recordId": "137",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0139",
+      "timestamp": "2026-12-06T16:58:26+08:00",
+      "user": "Nadia Novak",
+      "action": "Deleted",
+      "recordType": "Vendor",
+      "recordId": "138",
+      "summary": "Status: Onboarding -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Onboarding",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0140",
+      "timestamp": "2026-12-07T07:54:18-04:00",
+      "user": "Lucas Ferreira",
+      "action": "Deleted",
+      "recordType": "Invoice",
+      "recordId": "139",
+      "summary": "Status: Draft -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Draft",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0141",
+      "timestamp": "2026-12-01T08:23:31-04:00",
+      "user": "Lucas Ferreira",
+      "action": "Updated",
+      "recordType": "Invoice",
+      "recordId": "140",
+      "summary": "Due Date: Dec 30 -> Jan 10",
+      "changes": [
+        {
+          "field": "Due Date",
+          "before": "Dec 30",
+          "after": "Jan 10"
+        },
+        {
+          "field": "Cost Center",
+          "before": "Legal",
+          "after": "Ops"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0142",
+      "timestamp": "2026-12-02T12:30:30+00:00",
+      "user": "Clara Lindholm",
+      "action": "Approved",
+      "recordType": "Expense",
+      "recordId": "141",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Category",
+          "before": "Travel",
+          "after": "Software"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0143",
+      "timestamp": "2026-12-03T22:05:25+08:00",
+      "user": "Amara Okafor",
+      "action": "Rejected",
+      "recordType": "Expense",
+      "recordId": "142",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0144",
+      "timestamp": "2026-12-04T14:58:26+01:00",
+      "user": "Clara Lindholm",
+      "action": "Deleted",
+      "recordType": "Account",
+      "recordId": "143",
+      "summary": "Status: Active -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Active",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0145",
+      "timestamp": "2026-12-05T14:31:47Z",
+      "user": "Amara Okafor",
+      "action": "Deleted",
+      "recordType": "Transaction",
+      "recordId": "144",
+      "summary": "Match: Unmatched -> Archived",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Unmatched",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0146",
+      "timestamp": "2026-12-06T11:17:49+00:00",
+      "user": "Daniel Brooks",
+      "action": "Created",
+      "recordType": "Vendor",
+      "recordId": "145",
+      "summary": "Status: Onboarding",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Onboarding"
+        },
+        {
+          "field": "Terms",
+          "before": null,
+          "after": "Net 15"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0147",
+      "timestamp": "2026-12-07T04:55:35-05:00",
+      "user": "Kenji Sato",
+      "action": "Updated",
+      "recordType": "Purchase Order",
+      "recordId": "146",
+      "summary": "Cost Center: Facilities -> Ops",
+      "changes": [
+        {
+          "field": "Cost Center",
+          "before": "Facilities",
+          "after": "Ops"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0148",
+      "timestamp": "2026-12-01T21:27:39+08:00",
+      "user": "Nadia Novak",
+      "action": "Rejected",
+      "recordType": "Invoice",
+      "recordId": "147",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0149",
+      "timestamp": "2026-12-02T09:38:46-04:00",
+      "user": "Lucas Ferreira",
+      "action": "Rejected",
+      "recordType": "Expense",
+      "recordId": "148",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0150",
+      "timestamp": "2026-12-03T15:23:31+00:00",
+      "user": "Tariq Al-Mansoor",
+      "action": "Deleted",
+      "recordType": "Expense",
+      "recordId": "149",
+      "summary": "Status: Submitted -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Submitted",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0151",
+      "timestamp": "2026-12-04T10:11:07+00:00",
+      "user": "Daniel Brooks",
+      "action": "Updated",
+      "recordType": "Transaction",
+      "recordId": "150",
+      "summary": "Batch: Batch 48 -> Batch 49",
+      "changes": [
+        {
+          "field": "Batch",
+          "before": "Batch 48",
+          "after": "Batch 49"
+        },
+        {
+          "field": "Note",
+          "before": "Timing Gap",
+          "after": "Ref Mismatch"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0152",
+      "timestamp": "2026-12-05T09:53:01+01:00",
+      "user": "Clara Lindholm",
+      "action": "Updated",
+      "recordType": "Transaction",
+      "recordId": "151",
+      "summary": "Note: Ref Mismatch -> Clear",
+      "changes": [
+        {
+          "field": "Note",
+          "before": "Ref Mismatch",
+          "after": "Clear"
+        },
+        {
+          "field": "Note",
+          "before": "Clear",
+          "after": "Timing Gap"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0153",
+      "timestamp": "2026-12-06T14:46:02+01:00",
+      "user": "Kenji Sato",
+      "action": "Approved",
+      "recordType": "Purchase Order",
+      "recordId": "152",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Approval",
+          "before": "Lead",
+          "after": "Manager"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0154",
+      "timestamp": "2026-12-07T04:52:44-05:00",
+      "user": "Hannah Gallagher",
+      "action": "Rejected",
+      "recordType": "Purchase Order",
+      "recordId": "153",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0155",
+      "timestamp": "2026-12-01T05:00:00-04:00",
+      "user": "Daniel Brooks",
+      "action": "Created",
+      "recordType": "Payment",
+      "recordId": "154",
+      "summary": "Status: Queued",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Queued"
+        },
+        {
+          "field": "Match",
+          "before": null,
+          "after": "Unmatched"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0156",
+      "timestamp": "2026-12-02T09:48:36-04:00",
+      "user": "Clara Lindholm",
+      "action": "Updated",
+      "recordType": "Payment",
+      "recordId": "155",
+      "summary": "Rail: SEPA -> Wire",
+      "changes": [
+        {
+          "field": "Rail",
+          "before": "SEPA",
+          "after": "Wire"
+        },
+        {
+          "field": "Match",
+          "before": "Unmatched",
+          "after": "Matched"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0157",
+      "timestamp": "2026-12-03T05:02:34-04:00",
+      "user": "Maya Patel",
+      "action": "Approved",
+      "recordType": "Expense",
+      "recordId": "156",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Receipt",
+          "before": "Pending",
+          "after": "Verified"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0158",
+      "timestamp": "2026-12-04T17:07:29+05:30",
+      "user": "Daniel Brooks",
+      "action": "Rejected",
+      "recordType": "Transaction",
+      "recordId": "157",
+      "summary": "Match: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0159",
+      "timestamp": "2026-12-05T06:35:55-05:00",
+      "user": "Kenji Sato",
+      "action": "Rejected",
+      "recordType": "Transaction",
+      "recordId": "158",
+      "summary": "Match: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0160",
+      "timestamp": "2026-12-06T04:04:08-04:00",
+      "user": "Maya Patel",
+      "action": "Created",
+      "recordType": "Purchase Order",
+      "recordId": "159",
+      "summary": "Status: Draft",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Draft"
+        },
+        {
+          "field": "Delivery",
+          "before": null,
+          "after": "Dec 28"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0161",
+      "timestamp": "2026-12-07T04:33:21-05:00",
+      "user": "Clara Lindholm",
+      "action": "Created",
+      "recordType": "Invoice",
+      "recordId": "160",
+      "summary": "Status: Draft",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Draft"
+        },
+        {
+          "field": "Cost Center",
+          "before": null,
+          "after": "Ops"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0162",
+      "timestamp": "2026-12-01T09:03:51+00:00",
+      "user": "Clara Lindholm",
+      "action": "Approved",
+      "recordType": "Payment",
+      "recordId": "161",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Rail",
+          "before": "ACH Batch",
+          "after": "SEPA"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0163",
+      "timestamp": "2026-12-02T08:16:32-04:00",
+      "user": "Daniel Brooks",
+      "action": "Approved",
+      "recordType": "Payment",
+      "recordId": "162",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Rail",
+          "before": "ACH Batch",
+          "after": "SEPA"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0164",
+      "timestamp": "2026-12-03T19:53:31+05:30",
+      "user": "Lucas Ferreira",
+      "action": "Deleted",
+      "recordType": "Expense",
+      "recordId": "163",
+      "summary": "Status: Submitted -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Submitted",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0165",
+      "timestamp": "2026-12-04T11:26:22Z",
+      "user": "Nadia Novak",
+      "action": "Deleted",
+      "recordType": "Transaction",
+      "recordId": "164",
+      "summary": "Match: Unmatched -> Archived",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Unmatched",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0166",
+      "timestamp": "2026-12-05T11:59:43Z",
+      "user": "Daniel Brooks",
+      "action": "Updated",
+      "recordType": "Vendor",
+      "recordId": "165",
+      "summary": "Tax Form: Pending -> Verified",
+      "changes": [
+        {
+          "field": "Tax Form",
+          "before": "Pending",
+          "after": "Verified"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0167",
+      "timestamp": "2026-12-06T10:37:29-04:00",
+      "user": "Kenji Sato",
+      "action": "Approved",
+      "recordType": "Purchase Order",
+      "recordId": "166",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Approval",
+          "before": "Lead",
+          "after": "Manager"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0168",
+      "timestamp": "2026-12-07T14:57:09+00:00",
+      "user": "Amara Okafor",
+      "action": "Approved",
+      "recordType": "Invoice",
+      "recordId": "167",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Terms",
+          "before": "Net 15",
+          "after": "Net 30"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0169",
+      "timestamp": "2026-12-01T17:41:07+05:30",
+      "user": "Nadia Novak",
+      "action": "Rejected",
+      "recordType": "Payment",
+      "recordId": "168",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0170",
+      "timestamp": "2026-12-02T04:01:17-05:00",
+      "user": "Nadia Novak",
+      "action": "Created",
+      "recordType": "Payment",
+      "recordId": "169",
+      "summary": "Status: Queued",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Queued"
+        },
+        {
+          "field": "Match",
+          "before": null,
+          "after": "Matched"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0171",
+      "timestamp": "2026-12-03T07:37:29-04:00",
+      "user": "Maya Patel",
+      "action": "Updated",
+      "recordType": "Account",
+      "recordId": "170",
+      "summary": "Owner: Treasury -> Dual Sign-Off",
+      "changes": [
+        {
+          "field": "Owner",
+          "before": "Treasury",
+          "after": "Dual Sign-Off"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0172",
+      "timestamp": "2026-12-04T14:22:44+05:30",
+      "user": "Daniel Brooks",
+      "action": "Approved",
+      "recordType": "Account",
+      "recordId": "171",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Group",
+          "before": "Operating",
+          "after": "Clearing"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0173",
+      "timestamp": "2026-12-05T13:54:18Z",
+      "user": "Daniel Brooks",
+      "action": "Approved",
+      "recordType": "Transaction",
+      "recordId": "172",
+      "summary": "Match: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Note",
+          "before": "Clear",
+          "after": "Timing Gap"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0174",
+      "timestamp": "2026-12-06T18:40:20+08:00",
+      "user": "Kenji Sato",
+      "action": "Rejected",
+      "recordType": "Purchase Order",
+      "recordId": "173",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0175",
+      "timestamp": "2026-12-07T09:23:31+01:00",
+      "user": "Clara Lindholm",
+      "action": "Created",
+      "recordType": "Purchase Order",
+      "recordId": "174",
+      "summary": "Status: Draft",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Draft"
+        },
+        {
+          "field": "Delivery",
+          "before": null,
+          "after": "Dec 12"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0176",
+      "timestamp": "2026-12-01T05:59:43-04:00",
+      "user": "Daniel Brooks",
+      "action": "Updated",
+      "recordType": "Payment",
+      "recordId": "175",
+      "summary": "Rail: SEPA -> Wire",
+      "changes": [
+        {
+          "field": "Rail",
+          "before": "SEPA",
+          "after": "Wire"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0177",
+      "timestamp": "2026-12-02T17:09:33+08:00",
+      "user": "Clara Lindholm",
+      "action": "Updated",
+      "recordType": "Expense",
+      "recordId": "176",
+      "summary": "Receipt: Pending -> Verified",
+      "changes": [
+        {
+          "field": "Receipt",
+          "before": "Pending",
+          "after": "Verified"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0178",
+      "timestamp": "2026-12-03T08:25:05-04:00",
+      "user": "Amara Okafor",
+      "action": "Rejected",
+      "recordType": "Account",
+      "recordId": "177",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0179",
+      "timestamp": "2026-12-04T03:28:56-05:00",
+      "user": "Amara Okafor",
+      "action": "Rejected",
+      "recordType": "Account",
+      "recordId": "178",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0180",
+      "timestamp": "2026-12-05T15:20:40Z",
+      "user": "Kenji Sato",
+      "action": "Created",
+      "recordType": "Vendor",
+      "recordId": "179",
+      "summary": "Status: Onboarding",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Onboarding"
+        },
+        {
+          "field": "Tax Form",
+          "before": null,
+          "after": "Pending"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0181",
+      "timestamp": "2026-12-06T23:21:57+08:00",
+      "user": "Lucas Ferreira",
+      "action": "Updated",
+      "recordType": "Purchase Order",
+      "recordId": "180",
+      "summary": "Approval: Lead -> Manager",
+      "changes": [
+        {
+          "field": "Approval",
+          "before": "Lead",
+          "after": "Manager"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0182",
+      "timestamp": "2026-12-07T05:29:13-05:00",
+      "user": "Daniel Brooks",
+      "action": "Approved",
+      "recordType": "Purchase Order",
+      "recordId": "181",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Cost Center",
+          "before": "Ops",
+          "after": "Cloud"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0183",
+      "timestamp": "2026-12-01T06:47:19-05:00",
+      "user": "Amara Okafor",
+      "action": "Rejected",
+      "recordType": "Invoice",
+      "recordId": "182",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0184",
+      "timestamp": "2026-12-02T14:25:35+05:30",
+      "user": "Kenji Sato",
+      "action": "Deleted",
+      "recordType": "Payment",
+      "recordId": "183",
+      "summary": "Status: Queued -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Queued",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0185",
+      "timestamp": "2026-12-03T14:58:26+01:00",
+      "user": "Maya Patel",
+      "action": "Created",
+      "recordType": "Expense",
+      "recordId": "184",
+      "summary": "Status: Submitted",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Submitted"
+        },
+        {
+          "field": "Cost Center",
+          "before": null,
+          "after": "Marketing"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0186",
+      "timestamp": "2026-12-04T20:31:17+05:30",
+      "user": "Daniel Brooks",
+      "action": "Updated",
+      "recordType": "Transaction",
+      "recordId": "185",
+      "summary": "Note: Timing Gap -> Ref Mismatch",
+      "changes": [
+        {
+          "field": "Note",
+          "before": "Timing Gap",
+          "after": "Ref Mismatch"
+        },
+        {
+          "field": "Note",
+          "before": "Clear",
+          "after": "Timing Gap"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0187",
+      "timestamp": "2026-12-05T22:13:41+08:00",
+      "user": "Daniel Brooks",
+      "action": "Approved",
+      "recordType": "Transaction",
+      "recordId": "186",
+      "summary": "Match: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Batch",
+          "before": "Batch 48",
+          "after": "Batch 49"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0188",
+      "timestamp": "2026-12-06T14:25:05+00:00",
+      "user": "Kenji Sato",
+      "action": "Approved",
+      "recordType": "Vendor",
+      "recordId": "187",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Tax Form",
+          "before": "Pending",
+          "after": "Verified"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0189",
+      "timestamp": "2026-12-07T04:18:06-04:00",
+      "user": "Hannah Gallagher",
+      "action": "Rejected",
+      "recordType": "Invoice",
+      "recordId": "188",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0190",
+      "timestamp": "2026-12-01T14:41:07+05:30",
+      "user": "Tariq Al-Mansoor",
+      "action": "Created",
+      "recordType": "Payment",
+      "recordId": "189",
+      "summary": "Status: Queued",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Queued"
+        },
+        {
+          "field": "Rail",
+          "before": null,
+          "after": "Wire"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0191",
+      "timestamp": "2026-12-02T14:13:41+01:00",
+      "user": "Amara Okafor",
+      "action": "Created",
+      "recordType": "Expense",
+      "recordId": "190",
+      "summary": "Status: Submitted",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Submitted"
+        },
+        {
+          "field": "Receipt",
+          "before": null,
+          "after": "Needs Info"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0192",
+      "timestamp": "2026-12-03T20:49:53+08:00",
+      "user": "Maya Patel",
+      "action": "Approved",
+      "recordType": "Account",
+      "recordId": "191",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Reconcile",
+          "before": "Open",
+          "after": "In Progress"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0193",
+      "timestamp": "2026-12-04T18:34:08+05:30",
+      "user": "Daniel Brooks",
+      "action": "Approved",
+      "recordType": "Account",
+      "recordId": "192",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Reconcile",
+          "before": "Open",
+          "after": "In Progress"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0194",
+      "timestamp": "2026-12-05T10:22:14Z",
+      "user": "Amara Okafor",
+      "action": "Deleted",
+      "recordType": "Transaction",
+      "recordId": "193",
+      "summary": "Match: Unmatched -> Archived",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Unmatched",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0195",
+      "timestamp": "2026-12-06T14:49:53+01:00",
+      "user": "Daniel Brooks",
+      "action": "Deleted",
+      "recordType": "Purchase Order",
+      "recordId": "194",
+      "summary": "Status: Draft -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Draft",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0196",
+      "timestamp": "2026-12-07T13:33:21+00:00",
+      "user": "Lucas Ferreira",
+      "action": "Created",
+      "recordType": "Purchase Order",
+      "recordId": "195",
+      "summary": "Status: Draft",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Draft"
+        },
+        {
+          "field": "Approval",
+          "before": null,
+          "after": "Lead"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0197",
+      "timestamp": "2026-12-01T03:01:17-05:00",
+      "user": "Daniel Brooks",
+      "action": "Updated",
+      "recordType": "Invoice",
+      "recordId": "196",
+      "summary": "Due Date: Dec 15 -> Dec 22",
+      "changes": [
+        {
+          "field": "Due Date",
+          "before": "Dec 15",
+          "after": "Dec 22"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0198",
+      "timestamp": "2026-12-02T03:17:49-05:00",
+      "user": "Tariq Al-Mansoor",
+      "action": "Rejected",
+      "recordType": "Expense",
+      "recordId": "197",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0199",
+      "timestamp": "2026-12-03T17:56:52+08:00",
+      "user": "Amara Okafor",
+      "action": "Deleted",
+      "recordType": "Account",
+      "recordId": "198",
+      "summary": "Status: Active -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Active",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0200",
+      "timestamp": "2026-12-04T13:19:23+00:00",
+      "user": "Nadia Novak",
+      "action": "Deleted",
+      "recordType": "Transaction",
+      "recordId": "199",
+      "summary": "Match: Unmatched -> Archived",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Unmatched",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0201",
+      "timestamp": "2026-12-05T16:03:51+01:00",
+      "user": "Maya Patel",
+      "action": "Created",
+      "recordType": "Vendor",
+      "recordId": "200",
+      "summary": "Status: Onboarding",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Onboarding"
+        },
+        {
+          "field": "Terms",
+          "before": null,
+          "after": "Net 15"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0202",
+      "timestamp": "2026-12-06T21:03:51+08:00",
+      "user": "Kenji Sato",
+      "action": "Approved",
+      "recordType": "Vendor",
+      "recordId": "201",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Terms",
+          "before": "Net 15",
+          "after": "Net 30"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0203",
+      "timestamp": "2026-12-07T15:46:32+05:30",
+      "user": "Lucas Ferreira",
+      "action": "Rejected",
+      "recordType": "Invoice",
+      "recordId": "202",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0204",
+      "timestamp": "2026-12-01T15:54:48+05:30",
+      "user": "Clara Lindholm",
+      "action": "Rejected",
+      "recordType": "Invoice",
+      "recordId": "203",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0205",
+      "timestamp": "2026-12-02T10:08:16+01:00",
+      "user": "Daniel Brooks",
+      "action": "Created",
+      "recordType": "Expense",
+      "recordId": "204",
+      "summary": "Status: Submitted",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Submitted"
+        },
+        {
+          "field": "Category",
+          "before": null,
+          "after": "Software"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0206",
+      "timestamp": "2026-12-03T11:04:08+00:00",
+      "user": "Tariq Al-Mansoor",
+      "action": "Updated",
+      "recordType": "Account",
+      "recordId": "205",
+      "summary": "Owner: Treasury -> Dual Sign-Off",
+      "changes": [
+        {
+          "field": "Owner",
+          "before": "Treasury",
+          "after": "Dual Sign-Off"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0207",
+      "timestamp": "2026-12-04T15:19:53+05:30",
+      "user": "Tariq Al-Mansoor",
+      "action": "Updated",
+      "recordType": "Transaction",
+      "recordId": "206",
+      "summary": "Note: Clear -> Timing Gap",
+      "changes": [
+        {
+          "field": "Note",
+          "before": "Clear",
+          "after": "Timing Gap"
+        },
+        {
+          "field": "Note",
+          "before": "Timing Gap",
+          "after": "Ref Mismatch"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0208",
+      "timestamp": "2026-12-05T08:15:15-04:00",
+      "user": "Nadia Novak",
+      "action": "Rejected",
+      "recordType": "Vendor",
+      "recordId": "207",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0209",
+      "timestamp": "2026-12-06T04:15:15-04:00",
+      "user": "Nadia Novak",
+      "action": "Deleted",
+      "recordType": "Vendor",
+      "recordId": "208",
+      "summary": "Status: Onboarding -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Onboarding",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0210",
+      "timestamp": "2026-12-07T03:25:05-05:00",
+      "user": "Nadia Novak",
+      "action": "Created",
+      "recordType": "Invoice",
+      "recordId": "209",
+      "summary": "Status: Draft",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Draft"
+        },
+        {
+          "field": "Due Date",
+          "before": null,
+          "after": "Jan 10"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0211",
+      "timestamp": "2026-12-01T14:56:52+01:00",
+      "user": "Amara Okafor",
+      "action": "Updated",
+      "recordType": "Invoice",
+      "recordId": "210",
+      "summary": "Due Date: Dec 30 -> Jan 10",
+      "changes": [
+        {
+          "field": "Due Date",
+          "before": "Dec 30",
+          "after": "Jan 10"
+        },
+        {
+          "field": "Cost Center",
+          "before": "Facilities",
+          "after": "Legal"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0212",
+      "timestamp": "2026-12-02T12:17:49+01:00",
+      "user": "Daniel Brooks",
+      "action": "Approved",
+      "recordType": "Payment",
+      "recordId": "211",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Match",
+          "before": "Unmatched",
+          "after": "Matched"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0213",
+      "timestamp": "2026-12-03T08:43:11-04:00",
+      "user": "Tariq Al-Mansoor",
+      "action": "Rejected",
+      "recordType": "Account",
+      "recordId": "212",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0214",
+      "timestamp": "2026-12-04T10:28:56-04:00",
+      "user": "Clara Lindholm",
+      "action": "Deleted",
+      "recordType": "Account",
+      "recordId": "213",
+      "summary": "Status: Active -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Active",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0215",
+      "timestamp": "2026-12-05T11:55:35Z",
+      "user": "Tariq Al-Mansoor",
+      "action": "Deleted",
+      "recordType": "Transaction",
+      "recordId": "214",
+      "summary": "Match: Unmatched -> Archived",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Unmatched",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0216",
+      "timestamp": "2026-12-06T06:28:56-04:00",
+      "user": "Nadia Novak",
+      "action": "Updated",
+      "recordType": "Purchase Order",
+      "recordId": "215",
+      "summary": "Approval: Lead -> Manager",
+      "changes": [
+        {
+          "field": "Approval",
+          "before": "Lead",
+          "after": "Manager"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0217",
+      "timestamp": "2026-12-07T15:01:47+05:30",
+      "user": "Lucas Ferreira",
+      "action": "Updated",
+      "recordType": "Invoice",
+      "recordId": "216",
+      "summary": "Terms: Net 60 -> Net 15",
+      "changes": [
+        {
+          "field": "Terms",
+          "before": "Net 60",
+          "after": "Net 15"
+        },
+        {
+          "field": "Cost Center",
+          "before": "Ops",
+          "after": "Cloud"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0218",
+      "timestamp": "2026-12-01T07:31:47-05:00",
+      "user": "Clara Lindholm",
+      "action": "Rejected",
+      "recordType": "Invoice",
+      "recordId": "217",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0219",
+      "timestamp": "2026-12-02T06:37:29-05:00",
+      "user": "Lucas Ferreira",
+      "action": "Rejected",
+      "recordType": "Expense",
+      "recordId": "218",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0220",
+      "timestamp": "2026-12-03T09:42:54-05:00",
+      "user": "Daniel Brooks",
+      "action": "Created",
+      "recordType": "Account",
+      "recordId": "219",
+      "summary": "Status: Active",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Active"
+        },
+        {
+          "field": "Group",
+          "before": null,
+          "after": "Clearing"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0221",
+      "timestamp": "2026-12-04T18:19:53+05:30",
+      "user": "Lucas Ferreira",
+      "action": "Updated",
+      "recordType": "Account",
+      "recordId": "220",
+      "summary": "Group: Reserve -> Operating",
+      "changes": [
+        {
+          "field": "Group",
+          "before": "Reserve",
+          "after": "Operating"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0222",
+      "timestamp": "2026-12-05T05:21:57-04:00",
+      "user": "Daniel Brooks",
+      "action": "Updated",
+      "recordType": "Transaction",
+      "recordId": "221",
+      "summary": "Batch: Batch 50 -> Batch 48",
+      "changes": [
+        {
+          "field": "Batch",
+          "before": "Batch 50",
+          "after": "Batch 48"
+        },
+        {
+          "field": "Note",
+          "before": "Ref Mismatch",
+          "after": "Clear"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0223",
+      "timestamp": "2026-12-06T08:20:40-05:00",
+      "user": "Hannah Gallagher",
+      "action": "Approved",
+      "recordType": "Vendor",
+      "recordId": "222",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Terms",
+          "before": "Net 15",
+          "after": "Net 30"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0224",
+      "timestamp": "2026-12-07T14:39:03+01:00",
+      "user": "Clara Lindholm",
+      "action": "Rejected",
+      "recordType": "Invoice",
+      "recordId": "223",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0225",
+      "timestamp": "2026-12-01T09:13:41Z",
+      "user": "Hannah Gallagher",
+      "action": "Created",
+      "recordType": "Payment",
+      "recordId": "224",
+      "summary": "Status: Queued",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Queued"
+        },
+        {
+          "field": "Match",
+          "before": null,
+          "after": "Verified"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0226",
+      "timestamp": "2026-12-02T09:28:56Z",
+      "user": "Lucas Ferreira",
+      "action": "Created",
+      "recordType": "Expense",
+      "recordId": "225",
+      "summary": "Status: Submitted",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Submitted"
+        },
+        {
+          "field": "Category",
+          "before": null,
+          "after": "Supplies"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0227",
+      "timestamp": "2026-12-03T10:36:12+00:00",
+      "user": "Maya Patel",
+      "action": "Approved",
+      "recordType": "Expense",
+      "recordId": "226",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Cost Center",
+          "before": "Ops",
+          "after": "Engineering"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0228",
+      "timestamp": "2026-12-04T05:00:00-04:00",
+      "user": "Hannah Gallagher",
+      "action": "Rejected",
+      "recordType": "Account",
+      "recordId": "227",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Internal Audit",
+      "notes": "Internal Audit log"
+    },
+    {
+      "id": "EVT-2026-0229",
+      "timestamp": "2026-12-05T09:50:10-04:00",
+      "user": "Daniel Brooks",
+      "action": "Deleted",
+      "recordType": "Vendor",
+      "recordId": "228",
+      "summary": "Status: Onboarding -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Onboarding",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0230",
+      "timestamp": "2026-12-06T06:05:25-05:00",
+      "user": "Clara Lindholm",
+      "action": "Created",
+      "recordType": "Purchase Order",
+      "recordId": "229",
+      "summary": "Status: Draft",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Draft"
+        },
+        {
+          "field": "Cost Center",
+          "before": null,
+          "after": "Ops"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Financial Control",
+      "notes": "Financial Control log"
+    },
+    {
+      "id": "EVT-2026-0231",
+      "timestamp": "2026-12-07T06:06:42-04:00",
+      "user": "Maya Patel",
+      "action": "Created",
+      "recordType": "Invoice",
+      "recordId": "230",
+      "summary": "Status: Draft",
+      "changes": [
+        {
+          "field": "Status",
+          "before": null,
+          "after": "Draft"
+        },
+        {
+          "field": "Terms",
+          "before": null,
+          "after": "Net 60"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0232",
+      "timestamp": "2026-12-01T06:37:29-05:00",
+      "user": "Amara Okafor",
+      "action": "Approved",
+      "recordType": "Payment",
+      "recordId": "231",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Match",
+          "before": "Unmatched",
+          "after": "Matched"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0233",
+      "timestamp": "2026-12-02T09:55:35-05:00",
+      "user": "Daniel Brooks",
+      "action": "Rejected",
+      "recordType": "Expense",
+      "recordId": "232",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0234",
+      "timestamp": "2026-12-03T09:21:57+01:00",
+      "user": "Lucas Ferreira",
+      "action": "Rejected",
+      "recordType": "Account",
+      "recordId": "233",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0235",
+      "timestamp": "2026-12-04T08:30:30Z",
+      "user": "Amara Okafor",
+      "action": "Deleted",
+      "recordType": "Account",
+      "recordId": "234",
+      "summary": "Status: Active -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Active",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0236",
+      "timestamp": "2026-12-05T10:41:37Z",
+      "user": "Kenji Sato",
+      "action": "Updated",
+      "recordType": "Vendor",
+      "recordId": "235",
+      "summary": "Risk: Reviewed -> Standard",
+      "changes": [
+        {
+          "field": "Risk",
+          "before": "Reviewed",
+          "after": "Standard"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0237",
+      "timestamp": "2026-12-06T18:15:15+08:00",
+      "user": "Tariq Al-Mansoor",
+      "action": "Updated",
+      "recordType": "Purchase Order",
+      "recordId": "236",
+      "summary": "Cost Center: Facilities -> Ops",
+      "changes": [
+        {
+          "field": "Cost Center",
+          "before": "Facilities",
+          "after": "Ops"
+        },
+        {
+          "field": "Approval",
+          "before": "Manager",
+          "after": "Director"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0238",
+      "timestamp": "2026-12-07T08:16:32+00:00",
+      "user": "Kenji Sato",
+      "action": "Approved",
+      "recordType": "Purchase Order",
+      "recordId": "237",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Cost Center",
+          "before": "Ops",
+          "after": "Cloud"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Procurement",
+      "notes": "Procurement log"
+    },
+    {
+      "id": "EVT-2026-0239",
+      "timestamp": "2026-12-01T10:29:13-04:00",
+      "user": "Daniel Brooks",
+      "action": "Rejected",
+      "recordType": "Payment",
+      "recordId": "238",
+      "summary": "Status: Pending -> Rejected",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Rejected"
+        },
+        {
+          "field": "Review",
+          "before": "Pending",
+          "after": "Returned"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0240",
+      "timestamp": "2026-12-02T10:10:50-05:00",
+      "user": "Amara Okafor",
+      "action": "Deleted",
+      "recordType": "Expense",
+      "recordId": "239",
+      "summary": "Status: Submitted -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Submitted",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0241",
+      "timestamp": "2026-12-03T07:07:59-05:00",
+      "user": "Amara Okafor",
+      "action": "Updated",
+      "recordType": "Account",
+      "recordId": "240",
+      "summary": "Group: Operating -> Clearing",
+      "changes": [
+        {
+          "field": "Group",
+          "before": "Operating",
+          "after": "Clearing"
+        },
+        {
+          "field": "Group",
+          "before": "Reserve",
+          "after": "Operating"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0242",
+      "timestamp": "2026-12-04T11:58:26+00:00",
+      "user": "Amara Okafor",
+      "action": "Approved",
+      "recordType": "Account",
+      "recordId": "241",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Reconcile",
+          "before": "Open",
+          "after": "In Progress"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0243",
+      "timestamp": "2026-12-05T17:01:47+05:30",
+      "user": "Amara Okafor",
+      "action": "Approved",
+      "recordType": "Transaction",
+      "recordId": "242",
+      "summary": "Match: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Batch",
+          "before": "Batch 48",
+          "after": "Batch 49"
+        }
+      ],
+      "source": "synthetic",
+      "department": "General Ledger",
+      "notes": "General Ledger log"
+    },
+    {
+      "id": "EVT-2026-0244",
+      "timestamp": "2026-12-06T14:50:10Z",
+      "user": "Daniel Brooks",
+      "action": "Deleted",
+      "recordType": "Vendor",
+      "recordId": "243",
+      "summary": "Status: Onboarding -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Onboarding",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0245",
+      "timestamp": "2026-12-07T09:04:08Z",
+      "user": "Lucas Ferreira",
+      "action": "Deleted",
+      "recordType": "Purchase Order",
+      "recordId": "244",
+      "summary": "Status: Draft -> Archived",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Draft",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0246",
+      "timestamp": "2026-12-01T17:58:56+05:30",
+      "user": "Tariq Al-Mansoor",
+      "action": "Updated",
+      "recordType": "Payment",
+      "recordId": "245",
+      "summary": "Approval: Tier 2 -> Dual Sign-Off",
+      "changes": [
+        {
+          "field": "Approval",
+          "before": "Tier 2",
+          "after": "Dual Sign-Off"
+        },
+        {
+          "field": "Match",
+          "before": "Verified",
+          "after": "Unmatched"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0247",
+      "timestamp": "2026-12-02T07:34:38-05:00",
+      "user": "Tariq Al-Mansoor",
+      "action": "Approved",
+      "recordType": "Expense",
+      "recordId": "246",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Category",
+          "before": "Travel",
+          "after": "Software"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    },
+    {
+      "id": "EVT-2026-0248",
+      "timestamp": "2026-12-03T17:30:30+08:00",
+      "user": "Lucas Ferreira",
+      "action": "Approved",
+      "recordType": "Expense",
+      "recordId": "247",
+      "summary": "Status: Pending -> Approved",
+      "changes": [
+        {
+          "field": "Status",
+          "before": "Pending",
+          "after": "Approved"
+        },
+        {
+          "field": "Category",
+          "before": "Travel",
+          "after": "Software"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0249",
+      "timestamp": "2026-12-04T05:11:07-05:00",
+      "user": "Lucas Ferreira",
+      "action": "Deleted",
+      "recordType": "Transaction",
+      "recordId": "248",
+      "summary": "Match: Unmatched -> Archived",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Unmatched",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Accounts Payable",
+      "notes": "Accounts Payable log"
+    },
+    {
+      "id": "EVT-2026-0250",
+      "timestamp": "2026-12-05T14:19:23Z",
+      "user": "Daniel Brooks",
+      "action": "Deleted",
+      "recordType": "Transaction",
+      "recordId": "249",
+      "summary": "Match: Unmatched -> Archived",
+      "changes": [
+        {
+          "field": "Match",
+          "before": "Unmatched",
+          "after": "Archived"
+        }
+      ],
+      "source": "synthetic",
+      "department": "Treasury",
+      "notes": "Treasury log"
+    }
+  ]
+}

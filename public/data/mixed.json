@@ -1,0 +1,188 @@
+[
+  {
+    "id": "IMP-JSON-1001",
+    "timestamp": "2026-12-05T10:15:00Z",
+    "user": "User A",
+    "action": "Created",
+    "recordType": "Invoice",
+    "recordId": "268",
+    "summary": "Status: Draft",
+    "changes": [
+      {
+        "field": "Status",
+        "before": null,
+        "after": "Draft"
+      }
+    ],
+    "source": "synthetic",
+    "department": "Accounts Payable",
+    "notes": "Valid row"
+  },
+  {
+    "id": "IMP-JSON-1002",
+    "timestamp": "2026-12-05T12:30:00+05:30",
+    "user": "User C",
+    "action": "Updated",
+    "record_type": "Account",
+    "record_id": "269",
+    "summary": "Reconcile: Open -> Closed",
+    "changes": [
+      {
+        "field": "Reconcile",
+        "before": "Open",
+        "after": "Closed"
+      }
+    ],
+    "source": "synthetic",
+    "department": "Financial Control",
+    "notes": "Valid snake_case row"
+  },
+  {
+    "id": "IMP-JSON-1001",
+    "timestamp": "2026-12-05T10:15:00Z",
+    "user": "User A",
+    "action": "Created",
+    "recordType": "Invoice",
+    "recordId": "268",
+    "summary": "Status: Draft",
+    "changes": [
+      {
+        "field": "Status",
+        "before": null,
+        "after": "Draft"
+      }
+    ],
+    "source": "synthetic",
+    "department": "Accounts Payable",
+    "notes": "Duplicate ID within JSON file"
+  },
+  {
+    "id": "EVT-2026-0002",
+    "timestamp": "2026-12-02T11:00:00Z",
+    "user": "User B",
+    "action": "Approved",
+    "recordType": "Payment",
+    "recordId": "1",
+    "summary": "Status: Queued -> Approved",
+    "changes": [
+      {
+        "field": "Status",
+        "before": "Queued",
+        "after": "Approved"
+      }
+    ],
+    "source": "synthetic",
+    "department": "Treasury",
+    "notes": "Existing event ID conflict"
+  },
+  {
+    "id": "EVT-2026-0015",
+    "timestamp": "2026-12-03T13:30:00Z",
+    "user": "User D",
+    "action": "Updated",
+    "recordType": "Transaction",
+    "recordId": "14",
+    "summary": "Match: Unmatched -> Auto-Matched",
+    "changes": [
+      {
+        "field": "Match",
+        "before": "Unmatched",
+        "after": "Auto-Matched"
+      }
+    ],
+    "source": "synthetic",
+    "department": "Procurement",
+    "notes": "Existing event ID conflict"
+  },
+  {
+    "id": "",
+    "timestamp": "2026-12-06T09:00:00Z",
+    "user": "User D",
+    "action": "Created",
+    "recordType": "Expense",
+    "recordId": "271",
+    "summary": "Status: Submitted",
+    "changes": [
+      {
+        "field": "Status",
+        "before": null,
+        "after": "Submitted"
+      }
+    ],
+    "source": "synthetic",
+    "notes": "Invalid row: missing id"
+  },
+  {
+    "id": "IMP-JSON-1006",
+    "timestamp": "not-a-timestamp",
+    "user": "User C",
+    "action": "Updated",
+    "recordType": "Account",
+    "recordId": "272",
+    "summary": "Status: Active -> Restricted",
+    "changes": [
+      {
+        "field": "Status",
+        "before": "Active",
+        "after": "Restricted"
+      }
+    ],
+    "source": "synthetic",
+    "notes": "Invalid row: bad timestamp"
+  },
+  {
+    "id": "IMP-JSON-1007",
+    "timestamp": "2026-12-06T14:45:00Z",
+    "user": "User A",
+    "action": "Transferred",
+    "recordType": "Vendor",
+    "recordId": "273",
+    "summary": "Status: Active -> Inactive",
+    "changes": [
+      {
+        "field": "Status",
+        "before": "Active",
+        "after": "Inactive"
+      }
+    ],
+    "source": "synthetic",
+    "notes": "Invalid row: unsupported action"
+  },
+  {
+    "id": "IMP-JSON-1008",
+    "timestamp": "2026-12-07T09:15:00Z",
+    "user": "User B",
+    "action": "Created",
+    "recordType": "Payroll",
+    "recordId": "274",
+    "summary": "Status: Draft",
+    "changes": [
+      {
+        "field": "Status",
+        "before": null,
+        "after": "Draft"
+      }
+    ],
+    "source": "synthetic",
+    "notes": "Invalid row: unsupported recordType"
+  },
+  {
+    "id": "IMP-JSON-1003",
+    "timestamp": "2026-12-07T11:55:00+00:00",
+    "user": "User D",
+    "action": "Approved",
+    "recordType": "Purchase Order",
+    "recordId": "270",
+    "summary": "Status: Submitted -> Approved",
+    "changes": [
+      {
+        "field": "Status",
+        "before": "Submitted",
+        "after": "Approved"
+      }
+    ],
+    "source": "synthetic",
+    "department": "Procurement",
+    "notes": "Valid row"
+  }
+]
