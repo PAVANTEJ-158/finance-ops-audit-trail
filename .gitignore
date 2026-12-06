@@ -7,3 +7,8 @@ playwright-report/
 *.log
 .vercel/
 .env*
+.env.local
+presentation/
+brag-video/
+CODEBASE_GUIDE.md
+codebase_guide.md
